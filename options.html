@@ -18,7 +18,7 @@
 <section><h2>表示形式</h2>
 <label>表示フォーマット<input type="text" id="format" required></label>
 <p class="hint"><code>{original}</code> 元の価格　<code>{converted}</code> 換算額　<code>{symbol}</code> 通貨記号　<code>{currency}</code> 換算先コード　<code>{source}</code> 元通貨　<code>{rate}</code> 適用レート</p>
-<div class="fields"><label>小数点以下<select id="digits"></select></label><label>換算額の数値形式<select id="outputLocale"><option value="ja-JP">日本</option><option value="en-US">米国</option><option value="de-DE">欧州</option><option value="fr-FR">フランス</option><option value="de-CH">スイス</option></select></label></div>
+<div class="fields"><label>小数点以下<select id="digits"></select></label><label>換算額の数値形式<select id="outputLocale"><option value="ja-JP">日本（1,234.56）</option><option value="en-US">米国（1,234.56）</option><option value="de-DE">欧州（1.234,56）</option><option value="fr-FR">フランス（1&#8239;234,56）</option><option value="de-CH">スイス（1'234.56）</option></select></label></div>
 <label class="check"><input id="group" type="checkbox">3桁区切りを使う</label>
 <div class="fields"><div><label>換算部分の色</label><div class="inline"><input type="checkbox" id="inheritColor"><label for="inheritColor">元の文字色</label><input type="color" id="customColor" value="#2563eb" aria-label="換算部分の色"></div></div><label>文字サイズ <output id="sizeValue"></output><input type="range" id="size" min="50" max="150" step="5"></label></div>
 <div class="fields three">
