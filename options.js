@@ -1,8 +1,8 @@
 /* GPL-3.0-or-later. Japanese settings UI, 2027-01-01. */
 const $=id=>document.getElementById(id);
 const form=$("form"), status=$("status");
-const bools=["enabled","detectSymbols","detectCodes","codeSpace","textSymbols","group","tooltip","excludeForm","excludeButton","excludeCode"];
-const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","tooltipRateDigits","tooltipCurrencyStyle","tooltipSymbolPosition","rateMode","fee","manualRates","excludeSelectors","sites"];
+const bools=["enabled","detectSymbols","detectCodes","codeSpace","textSymbols","group","highlight","bold","italic","underline","tooltip","excludeForm","excludeButton","excludeCode"];
+const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","backgroundColor","highlightDuration","tooltipRateDigits","tooltipCurrencyStyle","tooltipSymbolPosition","tooltipBackgroundColor","tooltipColor","tooltipSize","rateMode","fee","manualRates","excludeSelectors","sites"];
 const tooltipChoices=Object.entries(APC.tooltipFields).map(([key,name])=>{
   const label=document.createElement("label");label.className="check";
   const input=document.createElement("input");input.type="checkbox";
@@ -38,10 +38,16 @@ function read(){
 function render(){
   const s=read();$("codeSpace").disabled=!s.detectCodes;$("textSymbols").disabled=!s.detectSymbols;
   $("tooltipItems").disabled=!s.tooltip;
+  $("tooltipAppearance").disabled=!s.tooltip;
+  $("tooltipPreview").hidden=!s.tooltip;
+  $("tooltipSizeValue").textContent=s.tooltipSize+" px";
+  APC.styleTooltip($("tooltipPreview").style,s);
   $("tooltipCurrencyStyle").disabled=!s.tooltipItems.some(key=>key==="conversion"||key==="baseRate");
   $("tooltipSymbolPosition").disabled=$("tooltipCurrencyStyle").disabled||s.tooltipCurrencyStyle!=="symbol";
   $("tooltipRateDigits").disabled=!s.tooltipItems.some(key=>key==="baseRate"||key==="effectiveRate");
   $("customColor").disabled=$("inheritColor").checked;$("sizeValue").textContent=s.size+"%";
+  $("backgroundColor").disabled=!s.highlight;
+  $("highlightDuration").disabled=!s.highlight;
   $("autoPanel").hidden=s.rateMode!=="auto";$("manualPanel").hidden=s.rateMode!=="manual";
   const sampleData=s.rateMode==="auto"&&cache?.rates?cache:{rates:{USD:1,JPY:160,EUR:0.92}};
   const usingExample=s.rateMode==="auto"&&!cache?.rates;
@@ -55,7 +61,15 @@ function render(){
     const left=document.createElement("span");left.textContent=source;
     const right=document.createElement("div");
     if(!r)right.textContent=source+" (対象外)";
-    else for(const seg of r.segments){const span=document.createElement("span");span.textContent=seg.text;if(!seg.original){span.style.color=s.color;span.style.fontSize=s.size+"%"}right.append(span)}
+    else for(const seg of r.segments){
+      const span=document.createElement("span");
+      span.textContent=seg.text;
+      if(!seg.original){
+        APC.styleConversion(span.style,s);
+        APC.flashConversion(span,s);
+      }
+      right.append(span);
+    }
     row.append(left,right);$("preview").append(row);
   }
   const detected=APC.detector(s)($("testText").value);

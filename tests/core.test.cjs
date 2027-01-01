@@ -2,6 +2,50 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 require("../currencies.js");require("../core.js");
+test("conversion styles preserve existing settings and require a highlight opt-in",()=>{
+  const existing=APC.settings({size:110,color:"#123456",backgroundColor:"#ffff00",bold:"false"});
+  const style={};
+  APC.styleConversion(style,existing);
+  assert.deepEqual(style,{fontSize:"110%",color:"#123456"});
+  const customStyle={};
+  APC.styleConversion(customStyle,APC.settings({
+    size:125,highlight:true,backgroundColor:"#ffeedd",bold:true,italic:true,underline:true
+  }));
+  assert.deepEqual(customStyle,{
+    fontSize:"125%",backgroundColor:"#ffeedd",fontWeight:"bold",
+    fontStyle:"italic",textDecorationLine:"underline"
+  });
+  assert.equal(APC.settings({backgroundColor:"red"}).backgroundColor,APC.defaults.backgroundColor);
+});
+test("temporary highlight applies the chosen color for one second without leaving an inline background",()=>{
+  const animations=[];
+  const element={style:{},animate:(frames,options)=>animations.push({frames,options})};
+  const settings=APC.settings({highlight:true,highlightDuration:"brief",backgroundColor:"#ffeedd"});
+  APC.styleConversion(element.style,settings);
+  APC.flashConversion(element,settings);
+  assert.equal(element.style.backgroundColor,undefined);
+  assert.deepEqual(animations,[{
+    frames:[{backgroundColor:"#ffeedd"},{backgroundColor:"#ffeedd"}],
+    options:{duration:1000,fill:"none"}
+  }]);
+  const existing=APC.settings({highlight:true,backgroundColor:"#ffeedd"});
+  APC.flashConversion(element,existing);
+  APC.styleConversion(element.style,existing);
+  assert.equal(animations.length,1);
+  assert.equal(element.style.backgroundColor,"#ffeedd");
+});
+test("tooltip appearance accepts custom settings and validates saved values",()=>{
+  const style={setProperty(key,value){this[key]=value}};
+  APC.styleTooltip(style,APC.settings({tooltipBackgroundColor:"red",tooltipSize:"invalid"}));
+  assert.equal(style.backgroundColor,"#152332");
+  assert.equal(style.fontSize,"13px");
+  assert.equal(style["--apc-tooltip-detail-color"],"#bac8d6");
+  APC.styleTooltip(style,APC.settings({tooltipBackgroundColor:"#abc123",tooltipColor:"#123abc",tooltipSize:"20"}));
+  assert.equal(style.backgroundColor,"#abc123");
+  assert.equal(style.color,"#123abc");
+  assert.equal(style.fontSize,"20px");
+  assert.equal(style["--apc-tooltip-detail-color"],"#123abc");
+});
 test("tooltip selections keep legacy defaults and preserve empty selections",()=>{
   assert.deepEqual(APC.settings({tooltip:true}).tooltipItems,Object.keys(APC.tooltipFields));
   assert.deepEqual(APC.settings({tooltipItems:["fee","fee","unknown"]}).tooltipItems,["fee"]);

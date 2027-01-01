@@ -71,8 +71,8 @@
       const span=document.createElement("span");
       if(segment.original) span.setAttribute("data-apc-jp-original","");
       else {
-        if(s.color!=="inherit"&&/^#[0-9a-f]{6}$/i.test(s.color)) span.style.color=s.color;
-        span.style.fontSize=s.size+"%";
+        APC.styleConversion(span.style,s);
+        APC.flashConversion(span,s);
       }
       span.textContent=segment.text;
       el.append(span);
@@ -233,7 +233,7 @@
     host.style.cssText="all:initial!important;position:fixed!important;z-index:2147483647!important;pointer-events:none!important;display:none!important;inset:auto!important";
     const shadow=host.attachShadow({mode:"closed"});
     const style=document.createElement("style");
-    style.textContent=":host{color-scheme:light dark}.tip{box-sizing:border-box;max-width:min(340px,92vw);padding:12px 15px;border-radius:9px;background:#152332;color:#f5f8fc;font:13px/1.5 system-ui,sans-serif;box-shadow:0 8px 24px #0005;border:1px solid #455364;white-space:pre-wrap;overflow-wrap:anywhere}.main{font-weight:700;font-size:15px;margin-bottom:5px}.muted{color:#bac8d6;font-size:12px}";
+    style.textContent=":host{color-scheme:light dark}.tip{box-sizing:border-box;max-width:min(340px,92vw);padding:12px 15px;border-radius:9px;background:#152332;color:#f5f8fc;font:13px/1.5 system-ui,sans-serif;box-shadow:0 8px 24px #0005;border:1px solid #455364;white-space:pre-wrap;overflow-wrap:anywhere}.main{font-weight:700;font-size:calc(1em + 2px);margin-bottom:5px}.muted{color:var(--apc-tooltip-detail-color);font-size:calc(1em - 1px)}";
     bubble=document.createElement("div");bubble.className="tip";bubble.setAttribute("role","tooltip");
     shadow.append(style,bubble);document.documentElement.append(host);
   }
@@ -268,6 +268,7 @@
     const showConversion=includes("conversion");
     if(!showConversion&&!lines.length)return;
     ensureTooltip();
+    APC.styleTooltip(bubble.style,s);
     bubble.replaceChildren();
     if(showConversion){
       const title=document.createElement("div");title.className="main";

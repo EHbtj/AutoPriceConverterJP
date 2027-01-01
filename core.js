@@ -14,7 +14,10 @@
     enabled:true, target:"JPY", detectSymbols:true, detectCodes:false, codeSpace:true,
     textSymbols:false, dollar:"USD", yen:"JPY", kr:"SEK", inputLocale:"en-US",
     format:"{original} ({symbol}{converted})", digits:1, group:true, outputLocale:"ja-JP",
-    color:"inherit", size:100, tooltip:true, tooltipItems:Object.freeze(tooltipKeys), tooltipRateDigits:"auto",
+    color:"inherit", size:100, highlight:false, highlightDuration:"always", backgroundColor:"#fff2a8",
+    bold:false, italic:false, underline:false,
+    tooltip:true, tooltipItems:Object.freeze(tooltipKeys), tooltipRateDigits:"auto",
+    tooltipBackgroundColor:"#152332", tooltipColor:"#f5f8fc", tooltipSize:13,
     tooltipCurrencyStyle:"code", tooltipSymbolPosition:"before", rateMode:"auto", fee:0,
     manualRates:"USD=160", excludeForm:false, excludeButton:true, excludeCode:true,
     excludeSelectors:"", sites:"", siteRules:{}
@@ -24,10 +27,19 @@
   const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const validRate = x => typeof x === "number" && Number.isFinite(x) && x > 0;
   const clamp = (v, min, max, fallback) => Number.isFinite(Number(v)) ? Math.min(max, Math.max(min, Number(v))) : fallback;
+  const isColor = value => typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value);
   function settings(raw) {
     const s = {...defaults,...raw};
     s.digits = Math.round(clamp(s.digits,0,6,1));
     s.size = clamp(s.size,50,150,100);
+    s.tooltipSize = Math.round(clamp(s.tooltipSize,10,24,defaults.tooltipSize));
+    if(!isColor(s.color)) s.color=defaults.color;
+    if(!isColor(s.backgroundColor)) s.backgroundColor=defaults.backgroundColor;
+    if(s.highlightDuration!=="brief") s.highlightDuration=defaults.highlightDuration;
+    for(const key of ["tooltipColor","tooltipBackgroundColor"]){
+      if(!isColor(s[key])) s[key]=defaults[key];
+    }
+    for(const key of ["highlight","bold","italic","underline"]) s[key]=s[key]===true;
     s.fee = clamp(s.fee,0,100,0);
     s.tooltipItems = tooltipKeys.filter(key=>!Array.isArray(s.tooltipItems)||s.tooltipItems.includes(key));
     const rateDigits = s.tooltipRateDigits;
@@ -126,5 +138,26 @@
     if(entries.length) return entries[0][1]===true;
     return !String(s.sites).split(/\r?\n/).map(x=>x.trim().toLowerCase().replace(/^\*\./,"")).filter(Boolean).some(h=>host===h||host.endsWith("."+h));
   }
-  globalThis.APC={defaults,settings,tooltipFields,codes,currencies,detector,convert,manual,siteEnabled,validRate,formatNumber};
+  function styleConversion(style,s) {
+    if(s.color!=="inherit") style.color=s.color;
+    style.fontSize=s.size+"%";
+    if(s.highlight&&s.highlightDuration==="always") style.backgroundColor=s.backgroundColor;
+    if(s.bold) style.fontWeight="bold";
+    if(s.italic) style.fontStyle="italic";
+    if(s.underline) style.textDecorationLine="underline";
+  }
+  function flashConversion(element,s) {
+    if(s.highlight&&s.highlightDuration==="brief"){
+      const frame={backgroundColor:s.backgroundColor};
+      element.animate([frame,frame],{duration:1000,fill:"none"});
+    }
+  }
+  function styleTooltip(style,s) {
+    style.backgroundColor=s.tooltipBackgroundColor;
+    style.color=s.tooltipColor;
+    style.fontSize=s.tooltipSize+"px";
+    style.setProperty("--apc-tooltip-detail-color",
+      s.tooltipColor===defaults.tooltipColor?"#bac8d6":s.tooltipColor);
+  }
+  globalThis.APC={defaults,settings,tooltipFields,codes,currencies,detector,convert,manual,siteEnabled,validRate,formatNumber,styleConversion,flashConversion,styleTooltip};
 })();

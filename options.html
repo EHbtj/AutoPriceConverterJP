@@ -21,6 +21,19 @@
 <div class="fields"><label>小数点以下<select id="digits"></select></label><label>換算額の数値形式<select id="outputLocale"><option value="ja-JP">日本</option><option value="en-US">米国</option><option value="de-DE">欧州</option><option value="fr-FR">フランス</option><option value="de-CH">スイス</option></select></label></div>
 <label class="check"><input id="group" type="checkbox">3桁区切りを使う</label>
 <div class="fields"><div><label>換算部分の色</label><div class="inline"><input type="checkbox" id="inheritColor"><label for="inheritColor">元の文字色</label><input type="color" id="customColor" value="#2563eb" aria-label="換算部分の色"></div></div><label>文字サイズ <output id="sizeValue"></output><input type="range" id="size" min="50" max="150" step="5"></label></div>
+<div class="fields three">
+<label class="check"><input type="checkbox" id="bold">太字</label>
+<label class="check"><input type="checkbox" id="italic">斜体</label>
+<label class="check"><input type="checkbox" id="underline">下線</label>
+</div>
+<div class="inline">
+<input type="checkbox" id="highlight"><label for="highlight">換算部分に背景色を付ける</label>
+<input type="color" id="backgroundColor" aria-label="換算部分の背景色">
+</div>
+<label>背景色の表示時間<select id="highlightDuration">
+<option value="always">常に表示</option>
+<option value="brief">換算直後の約1秒</option>
+</select></label>
 <label class="check"><input type="checkbox" id="tooltip">ホバー時に換算詳細を表示する</label>
 <fieldset id="tooltipItems" class="tooltipItems">
 <legend>ホバー時の表示項目</legend>
@@ -32,6 +45,18 @@
 </div>
 <p class="hint">項目をすべて外すと、換算詳細は表示されません。</p>
 <p class="hint">拡張機能を更新した直後は、すでに開いているWebページを一度再読み込みしてください。</p>
+</fieldset>
+<fieldset id="tooltipAppearance" class="tooltipItems">
+<legend>ホバー時の表示スタイル</legend>
+<div class="fields three">
+<label>背景色 <input type="color" id="tooltipBackgroundColor"></label>
+<label>文字色 <input type="color" id="tooltipColor"></label>
+<label>文字サイズ <output id="tooltipSizeValue" for="tooltipSize"></output><input type="range" id="tooltipSize" min="10" max="24" step="1"></label>
+</div>
+<div id="tooltipPreview">
+<div class="tooltipSampleTitle">1 USD → 160 JPY</div>
+<div class="tooltipSampleDetail">基準レート 1 USD = 160 JPY</div>
+</div>
 </fieldset>
 </section>
 <section><h2>為替レート</h2>
