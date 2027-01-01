@@ -2,7 +2,23 @@
 const test=require("node:test");
 const assert=require("node:assert/strict");
 require("../currencies.js");require("../core.js");
+test("tooltip selections keep legacy defaults and preserve empty selections",()=>{
+  assert.deepEqual(APC.settings({tooltip:true}).tooltipItems,Object.keys(APC.tooltipFields));
+  assert.deepEqual(APC.settings({tooltipItems:["fee","fee","unknown"]}).tooltipItems,["fee"]);
+  assert.deepEqual(APC.settings({tooltipItems:[]}).tooltipItems,[]);
+});
 const detect=(text,settings={})=>APC.detector(APC.settings(settings))(text).map(m=>[m.original,m.amount,m.currency]);
+test("tooltip currency style defaults to codes and accepts symbols",()=>{
+  assert.equal(APC.settings().tooltipCurrencyStyle,"code");
+  assert.equal(APC.settings({tooltipCurrencyStyle:"symbol"}).tooltipCurrencyStyle,"symbol");
+  assert.equal(APC.settings({tooltipCurrencyStyle:"unknown"}).tooltipCurrencyStyle,"code");
+});
+test("tooltip rate precision accepts saved numbers and select values",()=>{
+  assert.equal(APC.settings().tooltipRateDigits,"auto");
+  assert.equal(APC.settings({tooltipRateDigits:"0"}).tooltipRateDigits,0);
+  assert.equal(APC.settings({tooltipRateDigits:12}).tooltipRateDigits,12);
+  assert.equal(APC.settings({tooltipRateDigits:13}).tooltipRateDigits,"auto");
+});
 const detections=[
  ["$1.0",{},[["$1.0",1,"USD"]]],
  ["$0.025",{},[["$0.025",0.025,"USD"]]],

@@ -5,11 +5,17 @@
   "use strict";
   const {currencies, symbols} = globalThis.APC_DATA;
   const codes = Object.keys(currencies).sort();
+  const tooltipFields = Object.freeze({
+    conversion:"換算結果", baseRate:"基準レート", fee:"手数料", effectiveRate:"適用レート",
+    source:"取得元", rateDate:"レート日付", checkedAt:"取得日時", stale:"キャッシュ利用の注意", disclaimer:"参考換算額の注意"
+  });
+  const tooltipKeys = Object.keys(tooltipFields);
   const defaults = {
     enabled:true, target:"JPY", detectSymbols:true, detectCodes:false, codeSpace:true,
     textSymbols:false, dollar:"USD", yen:"JPY", kr:"SEK", inputLocale:"en-US",
     format:"{original} ({symbol}{converted})", digits:1, group:true, outputLocale:"ja-JP",
-    color:"inherit", size:100, tooltip:true, rateMode:"auto", fee:0,
+    color:"inherit", size:100, tooltip:true, tooltipItems:Object.freeze(tooltipKeys), tooltipRateDigits:"auto",
+    tooltipCurrencyStyle:"code", rateMode:"auto", fee:0,
     manualRates:"USD=160", excludeForm:false, excludeButton:true, excludeCode:true,
     excludeSelectors:"", sites:"", siteRules:{}
   };
@@ -23,6 +29,11 @@
     s.digits = Math.round(clamp(s.digits,0,6,1));
     s.size = clamp(s.size,50,150,100);
     s.fee = clamp(s.fee,0,100,0);
+    s.tooltipItems = tooltipKeys.filter(key=>!Array.isArray(s.tooltipItems)||s.tooltipItems.includes(key));
+    const rateDigits = s.tooltipRateDigits;
+    const parsedRateDigits = typeof rateDigits==="string"&&/^[0-9]+$/.test(rateDigits)?Number(rateDigits):rateDigits;
+    s.tooltipRateDigits = Number.isInteger(parsedRateDigits)&&parsedRateDigits>=0&&parsedRateDigits<=12?parsedRateDigits:"auto";
+    if(s.tooltipCurrencyStyle!=="symbol") s.tooltipCurrencyStyle="code";
     if (!codes.includes(s.target)) s.target="JPY";
     if (!["en-US","de-DE","fr-FR","de-CH"].includes(s.inputLocale)) s.inputLocale="en-US";
     if (!["ja-JP","en-US","de-DE","fr-FR","de-CH"].includes(s.outputLocale)) s.outputLocale="ja-JP";
@@ -114,5 +125,5 @@
     if(entries.length) return entries[0][1]===true;
     return !String(s.sites).split(/\r?\n/).map(x=>x.trim().toLowerCase().replace(/^\*\./,"")).filter(Boolean).some(h=>host===h||host.endsWith("."+h));
   }
-  globalThis.APC={defaults,settings,codes,currencies,detector,convert,manual,siteEnabled,validRate,formatNumber};
+  globalThis.APC={defaults,settings,tooltipFields,codes,currencies,detector,convert,manual,siteEnabled,validRate,formatNumber};
 })();

@@ -2,23 +2,44 @@
 const $=id=>document.getElementById(id);
 const form=$("form"), status=$("status");
 const bools=["enabled","detectSymbols","detectCodes","codeSpace","textSymbols","group","tooltip","excludeForm","excludeButton","excludeCode"];
-const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","rateMode","fee","manualRates","excludeSelectors","sites"];
+const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","tooltipRateDigits","tooltipCurrencyStyle","rateMode","fee","manualRates","excludeSelectors","sites"];
+const tooltipChoices=Object.entries(APC.tooltipFields).map(([key,name])=>{
+  const label=document.createElement("label");label.className="check";
+  const input=document.createElement("input");input.type="checkbox";
+  label.append(input,name);$("tooltipChoices").append(label);
+  return [key,input];
+});
 let original=APC.settings(), cache=null;
 const displayNames=new Intl.DisplayNames(["ja"],{type:"currency"});
 function choices(id,codes){for(const code of codes){const opt=document.createElement("option");opt.value=code;opt.textContent=code+" — "+displayNames.of(code);$(id).append(opt)}}
 choices("target",APC.codes);choices("dollar",["USD","CAD","AUD","NZD","MXN","SGD","HKD"]);
 choices("yen",["JPY","CNY"]);choices("kr",["SEK","NOK","DKK","ISK"]);
-for(let i=0;i<=6;i++){const opt=document.createElement("option");opt.value=i;opt.textContent=i+" 桁";$("digits").append(opt)}
-function populate(s){for(const k of bools)$(k).checked=s[k];for(const k of fields)$(k).value=s[k];$("inheritColor").checked=s.color==="inherit";$("customColor").value=/^#[0-9a-f]{6}$/i.test(s.color)?s.color:"#2563eb";render()}
+for(const [id,max] of [["digits",6],["tooltipRateDigits",12]]){
+  for(let i=0;i<=max;i++){
+    const opt=document.createElement("option");opt.value=i;opt.textContent=i+" 桁";$(id).append(opt);
+  }
+}
+function populate(s){
+  for(const k of bools)$(k).checked=s[k];
+  for(const k of fields)$(k).value=s[k];
+  for(const [key,input] of tooltipChoices)input.checked=s.tooltipItems.includes(key);
+  $("inheritColor").checked=s.color==="inherit";
+  $("customColor").value=/^#[0-9a-f]{6}$/i.test(s.color)?s.color:"#2563eb";
+  render();
+}
 function read(){
   const s={...original};
   for(const k of bools)s[k]=$(k).checked;
   for(const k of fields)s[k]=$(k).value;
+  s.tooltipItems=tooltipChoices.filter(([,input])=>input.checked).map(([key])=>key);
   s.color=$("inheritColor").checked?"inherit":$("customColor").value;
   return APC.settings(s);
 }
 function render(){
   const s=read();$("codeSpace").disabled=!s.detectCodes;$("textSymbols").disabled=!s.detectSymbols;
+  $("tooltipItems").disabled=!s.tooltip;
+  $("tooltipCurrencyStyle").disabled=!s.tooltipItems.some(key=>key==="conversion"||key==="baseRate");
+  $("tooltipRateDigits").disabled=!s.tooltipItems.some(key=>key==="baseRate"||key==="effectiveRate");
   $("customColor").disabled=$("inheritColor").checked;$("sizeValue").textContent=s.size+"%";
   $("autoPanel").hidden=s.rateMode!=="auto";$("manualPanel").hidden=s.rateMode!=="manual";
   const sampleData=s.rateMode==="auto"&&cache?.rates?cache:{rates:{USD:1,JPY:160,EUR:0.92}};

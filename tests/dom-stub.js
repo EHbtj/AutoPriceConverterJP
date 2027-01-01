@@ -10,3 +10,9 @@ window.changeMockSettings=change=>{
  for(const f of mockListeners)f({settings:{newValue:window.mockSettings}},"local");
 };
 window.originalPriceNode=document.querySelector("#price").firstChild;
+const attachShadow=Element.prototype.attachShadow;
+Element.prototype.attachShadow=function(options){
+ const shadow=attachShadow.call(this,options);
+ if(this.hasAttribute("data-apc-jp-tooltip"))window.mockTooltip=shadow;
+ return shadow;
+};
