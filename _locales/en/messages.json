@@ -188,9 +188,6 @@
   "tooltipItemsHint": {
     "message": "Clear all items to hide the conversion details."
   },
-  "reloadHint": {
-    "message": "Reload any open web pages after updating the extension."
-  },
   "tooltipAppearance": {
     "message": "Tooltip appearance"
   },

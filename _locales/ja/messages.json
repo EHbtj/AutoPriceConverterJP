@@ -188,9 +188,6 @@
   "tooltipItemsHint": {
     "message": "項目をすべて外すと、換算詳細は表示されません。"
   },
-  "reloadHint": {
-    "message": "拡張機能を更新した直後は、すでに開いているWebページを一度再読み込みしてください。"
-  },
   "tooltipAppearance": {
     "message": "ホバー時の表示スタイル"
   },
