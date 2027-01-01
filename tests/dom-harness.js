@@ -37,6 +37,11 @@
  hoverPrice();
  check("conversion uses currency symbols",window.mockTooltip?.querySelector(".main")?.textContent,"$3 → ¥480.0");
  check("base rate uses currency symbols",window.mockTooltip?.querySelector(".muted")?.textContent,"基準レート: $1 = ¥160.000");
+ changeMockSettings({tooltipSymbolPosition:"after"});await wait();
+ hoverPrice();
+ check("conversion uses trailing currency symbols",window.mockTooltip?.querySelector(".main")?.textContent,"3$ → 480.0¥");
+ check("base rate uses trailing currency symbols",window.mockTooltip?.querySelector(".muted")?.textContent,"基準レート: 1$ = 160.000¥");
+ check("tooltip position is independent of page price",text("price"),"$3.0 (¥480.0)");
  changeMockSettings({tooltipItems:[]});await wait();
  hoverPrice();
  check("tooltip hidden with no selections",tooltip()?.style.display,"none");

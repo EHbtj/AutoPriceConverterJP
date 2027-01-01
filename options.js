@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const form=$("form"), status=$("status");
 const bools=["enabled","detectSymbols","detectCodes","codeSpace","textSymbols","group","tooltip","excludeForm","excludeButton","excludeCode"];
-const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","tooltipRateDigits","tooltipCurrencyStyle","rateMode","fee","manualRates","excludeSelectors","sites"];
+const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","tooltipRateDigits","tooltipCurrencyStyle","tooltipSymbolPosition","rateMode","fee","manualRates","excludeSelectors","sites"];
 const tooltipChoices=Object.entries(APC.tooltipFields).map(([key,name])=>{
   const label=document.createElement("label");label.className="check";
   const input=document.createElement("input");input.type="checkbox";
@@ -39,6 +39,7 @@ function render(){
   const s=read();$("codeSpace").disabled=!s.detectCodes;$("textSymbols").disabled=!s.detectSymbols;
   $("tooltipItems").disabled=!s.tooltip;
   $("tooltipCurrencyStyle").disabled=!s.tooltipItems.some(key=>key==="conversion"||key==="baseRate");
+  $("tooltipSymbolPosition").disabled=$("tooltipCurrencyStyle").disabled||s.tooltipCurrencyStyle!=="symbol";
   $("tooltipRateDigits").disabled=!s.tooltipItems.some(key=>key==="baseRate"||key==="effectiveRate");
   $("customColor").disabled=$("inheritColor").checked;$("sizeValue").textContent=s.size+"%";
   $("autoPanel").hidden=s.rateMode!=="auto";$("manualPanel").hidden=s.rateMode!=="manual";

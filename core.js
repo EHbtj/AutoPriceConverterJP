@@ -15,7 +15,7 @@
     textSymbols:false, dollar:"USD", yen:"JPY", kr:"SEK", inputLocale:"en-US",
     format:"{original} ({symbol}{converted})", digits:1, group:true, outputLocale:"ja-JP",
     color:"inherit", size:100, tooltip:true, tooltipItems:Object.freeze(tooltipKeys), tooltipRateDigits:"auto",
-    tooltipCurrencyStyle:"code", rateMode:"auto", fee:0,
+    tooltipCurrencyStyle:"code", tooltipSymbolPosition:"before", rateMode:"auto", fee:0,
     manualRates:"USD=160", excludeForm:false, excludeButton:true, excludeCode:true,
     excludeSelectors:"", sites:"", siteRules:{}
   };
@@ -34,6 +34,7 @@
     const parsedRateDigits = typeof rateDigits==="string"&&/^[0-9]+$/.test(rateDigits)?Number(rateDigits):rateDigits;
     s.tooltipRateDigits = Number.isInteger(parsedRateDigits)&&parsedRateDigits>=0&&parsedRateDigits<=12?parsedRateDigits:"auto";
     if(s.tooltipCurrencyStyle!=="symbol") s.tooltipCurrencyStyle="code";
+    if(s.tooltipSymbolPosition!=="after") s.tooltipSymbolPosition="before";
     if (!codes.includes(s.target)) s.target="JPY";
     if (!["en-US","de-DE","fr-FR","de-CH"].includes(s.inputLocale)) s.inputLocale="en-US";
     if (!["ja-JP","en-US","de-DE","fr-FR","de-CH"].includes(s.outputLocale)) s.outputLocale="ja-JP";

@@ -248,7 +248,8 @@
       :{minimumFractionDigits:digits,maximumFractionDigits:digits});
     const withCurrency=(amount,code)=>{
       const symbol=APC.currencies[code]?.symbol;
-      return s.tooltipCurrencyStyle==="symbol"&&symbol?symbol+amount:amount+" "+code;
+      if(s.tooltipCurrencyStyle!=="symbol"||!symbol)return amount+" "+code;
+      return s.tooltipSymbolPosition==="after"?amount+symbol:symbol+amount;
     };
     const manual=s.rateMode==="manual";
     const lines=[];
