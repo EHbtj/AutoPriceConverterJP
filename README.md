@@ -14,7 +14,6 @@
 
 1. 元の Auto Price Converter、MyGadgets、その他の自動換算拡張機能が有効なら、競合防止のためまず無効にします。
 2. インストール用 ZIP を解凍します。解凍先には manifest.json が直接存在する必要があります。
-   - 例: D:\GitHub\AutoPriceConverterJP
    - ソース版 ZIP もそのまま使用できます。Node.jsやBunによるビルドは不要です。
 3. Chromeのアドレスバーに **chrome://extensions/** と入力します。
 4. 右上の「デベロッパー モード」を有効にします。
@@ -156,9 +155,8 @@ Chromeの拡張機能管理画面から直接無効化・削除した場合は�
 実行環境に実際の Chromium 本体が存在しないため、Chromeに読み込んだE2E確認・Webストア実機テスト・外部為替APIへの実通信は未実行です。
 LCSC / DigiKey 等の実サイトでの互換性も未確認です。
 
-ソース版の tests/core.test.cjs、tests/background.test.cjs を実行できます。
+ソースフォルダのルート（`manifest.json` があるフォルダ）で、以下のコマンドを実行します。
 ```powershell
-cd D:\GitHub\AutoPriceConverterJP
 node --test tests/*.test.cjs
 ```
 tests/dom-harness.html はChromeで直接開くと、設定・レートをモックしたDOM回帰テストが動きます（拡張機能のインストール不要）。
