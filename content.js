@@ -4,9 +4,12 @@
   "use strict";
   const marker="data-apc-jp-price";
   const ownSelector="["+marker+"]";
+  const splitMarker="data-apc-jp-split";
+  const splitSelector="["+splitMarker+"]";
+  const inlinePriceTags=new Set(["SPAN","B","STRONG","EM","I","SMALL","SUP","SUB"]);
   const baseExclude="script,style,noscript,template,input,textarea,select,option,optgroup,datalist,[contenteditable],[role='textbox'],[role='combobox'],[role='spinbutton'],[role='searchbox'],svg,math,canvas,iframe,object,embed,head,[hidden],[aria-hidden='true']";
   let s=APC.settings(), rates=null, find=()=>[], exclude=baseExclude, active=false, generation=0;
-  const tracked=new Set(), info=new WeakMap(), dirty=new Set();
+  const tracked=new Set(), info=new WeakMap(), splitPrices=new WeakMap(), dirty=new Set();
   let timer=null, host=null, bubble=null, hovered=null;
   const observer=new MutationObserver(onMutations);
   function watch(){
@@ -28,6 +31,13 @@
     return !el||!!el.closest(exclude+","+ownSelector+",[data-apc-jp-tooltip]");
   }
   function restore(el, changed=false){
+    if(el.hasAttribute(splitMarker)){
+      info.get(el)?.prefix?.remove();
+      el.remove();
+      tracked.delete(el);
+      if(hovered===el)hide();
+      return;
+    }
     const item=info.get(el);
     const old=item?.match.original ?? el.getAttribute(marker);
     if(!el.isConnected){tracked.delete(el);return}
@@ -50,6 +60,7 @@
     for(const el of [...tracked]) restore(el,true);
     // Recover remnants after extension reload. Don't touch unrelated page markup.
     for(const el of document.querySelectorAll(ownSelector)) restore(el);
+    for(const el of document.querySelectorAll(splitSelector)) el.remove();
   }
   function makePrice(match,result,originalNode=null){
     const el=document.createElement("span");
@@ -70,8 +81,56 @@
     tracked.add(el);
     return el;
   }
+  function splitMatch(parent, wrapper=null, prefix=null){
+    const parts=[];
+    function collect(element){
+      for(const child of element.childNodes){
+        if(child===wrapper||child===prefix)continue;
+        if(child.nodeType===Node.TEXT_NODE)parts.push(child.data);
+        else if(child.nodeType===Node.ELEMENT_NODE){
+          if(!inlinePriceTags.has(child.tagName)||blocked(child)||!collect(child))return false;
+        }
+      }
+      return true;
+    }
+    if(!collect(parent)||parts.filter(part=>part.trim()).length<2)return null;
+    const text=parts.join("").trim();
+    const matches=find(text);
+    return matches.length===1&&matches[0].index===0&&matches[0].end===text.length?matches[0]:null;
+  }
+  function scanSplit(node){
+    let candidate=null;
+    for(let parent=node.parentElement;parent&&!blocked(parent);parent=parent.parentElement){
+      const existing=splitPrices.get(parent);
+      if(existing?.parentElement===parent)return true;
+      const match=splitMatch(parent);
+      if(match)candidate={parent,match};
+      if(!inlinePriceTags.has(parent.tagName))break;
+    }
+    if(!candidate)return false;
+    const {parent,match}=candidate;
+    const result=APC.convert(match,s,rates);
+    if(!result)return true;
+    const wrapper=makePrice(match,result);
+    wrapper.setAttribute(splitMarker,"");
+    const original=wrapper.querySelector("[data-apc-jp-original]");
+    if(original.previousSibling){
+      const prefix=wrapper.cloneNode(false);
+      while(wrapper.firstChild!==original)prefix.append(wrapper.firstChild);
+      info.set(prefix,info.get(wrapper));
+      info.get(wrapper).prefix=prefix;
+      parent.prepend(prefix);
+    }
+    original.remove();
+    info.get(wrapper).splitRendered=wrapper.textContent;
+    if(wrapper.childNodes.length)parent.append(wrapper);
+    else parent.prepend(wrapper);
+    splitPrices.set(parent,wrapper);
+    return true;
+  }
   function scanText(node){
     if(!node.isConnected||blocked(node.parentElement)||!node.data.trim())return;
+    if(scanSplit(node))return;
     const text=node.data;
     const matches=find(text);
     // For an element containing just a price, retain the original Text node.
@@ -120,7 +179,9 @@
       if(owned){dirty.add(owned);continue}
       if(element?.closest?.("[data-apc-jp-tooltip]"))continue;
       if(m.type==="childList"){
-        // Existing sibling text is unchanged; scan just added subtrees.
+        // Removing or adding an inline piece can change a split price.
+        if(element?.nodeType===Node.ELEMENT_NODE&&
+           Array.from(element.children).every(child=>inlinePriceTags.has(child.tagName)))dirty.add(element);
         for(const n of m.addedNodes)if(n.nodeType===1||n.nodeType===3)dirty.add(n);
       }else dirty.add(m.target);
     }
@@ -136,9 +197,23 @@
     try{
       const roots=[...dirty].filter(n=>n.isConnected);dirty.clear();
       for(const el of [...tracked]){
-        if(!el.isConnected){tracked.delete(el);continue}
-        const changed=el.textContent!==info.get(el)?.rendered;
+        const item=info.get(el);
+        if(!el.isConnected){
+          if(item?.prefix?.isConnected){roots.push(item.prefix.parentElement);item.prefix.remove()}
+          tracked.delete(el);continue
+        }
         const excluded=!!el.parentElement?.closest(exclude);
+        if(el.hasAttribute(splitMarker)){
+          const parent=el.parentElement;
+          if(excluded||el.textContent!==item.splitRendered||
+             (item.prefix&&item.prefix.parentElement!==parent)||
+             splitMatch(parent,el,item.prefix)?.original!==item.match.original){
+            restore(el);
+            if(!excluded)roots.push(parent);
+          }
+          continue;
+        }
+        const changed=el.textContent!==item?.rendered;
         if(changed||excluded){
           const parent=el.parentElement;
           restore(el,changed);

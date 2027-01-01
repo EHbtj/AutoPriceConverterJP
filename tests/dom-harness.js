@@ -5,6 +5,13 @@
  const wait=()=>new Promise(r=>setTimeout(r,250));
  await wait();
  check("first price",text("price"),"$1.0 (¥160.0)");
+ const fraction=$("split").querySelector("i");
+ check("split unit price",text("split"),"$ 0.0160 (¥2.6)");
+ check("split total",text("split-total"),"$ 0.80 (¥128.0)");
+ check("split exclusion",text("split-excluded"),"$3");
+ fraction.firstChild.data=".0500";await wait();
+ check("split price update",text("split"),"$ 0.0500 (¥8.0)");
+ check("split original element retained",$("split").querySelector("i"),fraction);
  check("multiple",text("multiple"),"部品 $0.025 (¥4.0) / €1.0 (¥175.0)");
  check("model unaffected",text("model"),"muRata GRM1555C1H472JE01D / 1555C");
  check("ISO off",text("iso"),"USD 12.50");
@@ -22,6 +29,7 @@
  $("dynamic").classList.add("sku");await wait();check("dynamic exclusion",text("dynamic"),"$0.5");
  changeMockSettings({enabled:false});await wait();
  check("restored",text("price"),"$3.0");check("all wrappers removed",document.querySelectorAll(mark).length,0);
+ check("split restored",text("split"),"$ 0.0500");
  changeMockSettings({enabled:true});await wait();check("enable again",text("price"),"$3.0 (¥480.00)");
  $("result").textContent=log.join("\n")+"\n\n"+log.filter(x=>x.startsWith("PASS")).length+"/"+log.length+" passed";
 })().catch(e=>document.getElementById("result").textContent=String(e));
