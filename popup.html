@@ -1,0 +1,7 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="ui.css"><title>通貨換算 JP</title></head>
+<body class="popup"><header><div class="logo">¥</div><div><h1>通貨換算 JP</h1><p>Auto Price Converter JP</p></div></header>
+<section><label class="check"><input type="checkbox" id="enabled">全体の自動換算</label><div id="host" class="host"></div><label class="check"><input type="checkbox" id="siteEnabled">このサイトで換算</label><button type="button" class="secondary" id="clear">サイト別設定を解除</button><p class="hint" id="siteStatus"></p></section>
+<section><div id="target"></div><p class="hint" id="rates"></p></section>
+<div class="foot"><button class="secondary" id="refresh">レート更新</button><button class="primary" id="settings">詳細設定</button></div>
+<p class="hint" id="status" role="status"></p>
+<script src="currencies.js"></script><script src="core.js"></script><script src="popup.js"></script></body></html>

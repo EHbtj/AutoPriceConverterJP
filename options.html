@@ -1,0 +1,47 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通貨換算 JP – 設定</title><link rel="stylesheet" href="ui.css"></head>
+<body class="options"><main>
+<header><div class="logo">¥</div><div><h1>通貨換算 JP</h1><p>Auto Price Converter JP · 非公式改良版</p></div><span class="version">v1.0.0</span></header>
+<div class="layout">
+<form id="form">
+<section><h2>基本設定</h2>
+<label class="check"><input type="checkbox" id="enabled">自動換算を有効にする</label>
+<div class="fields"><label>換算先通貨<select id="target"></select></label>
+<label>入力側の数値形式<select id="inputLocale"><option value="en-US">1,234.56（日本・米国）</option><option value="de-DE">1.234,56（欧州）</option><option value="fr-FR">1 234,56（フランス）</option><option value="de-CH">1'234.56（スイス）</option></select></label></div>
+</section>
+<section><h2>通貨の検出</h2>
+<label class="check"><input type="checkbox" id="detectSymbols">通貨記号を検出（$、€、£、CN¥ など）</label>
+<label class="check"><input type="checkbox" id="detectCodes">ISO通貨コードを検出（USD、EUR など）</label>
+<label class="check indent"><input type="checkbox" id="codeSpace">通貨コードと金額の間の空白を必須にする</label>
+<label class="check"><input type="checkbox" id="textSymbols">文字ベースの通貨記号も検出（RM、kr、Rp など）</label><p class="hint">誤検出を抑えるため初期値は記号のみ。文字ベースの記号は空白必須です。</p>
+<div class="fields three"><label>$ の通貨<select id="dollar"></select></label><label>¥ / ￥ の通貨<select id="yen"></select></label><label>kr の通貨<select id="kr"></select></label></div>
+</section>
+<section><h2>表示形式</h2>
+<label>表示フォーマット<input type="text" id="format" required></label>
+<p class="hint"><code>{original}</code> 元の価格　<code>{converted}</code> 換算額　<code>{symbol}</code> 通貨記号　<code>{currency}</code> 換算先コード　<code>{source}</code> 元通貨　<code>{rate}</code> 適用レート</p>
+<div class="fields"><label>小数点以下<select id="digits"></select></label><label>換算額の数値形式<select id="outputLocale"><option value="ja-JP">日本</option><option value="en-US">米国</option><option value="de-DE">欧州</option><option value="fr-FR">フランス</option><option value="de-CH">スイス</option></select></label></div>
+<label class="check"><input id="group" type="checkbox">3桁区切りを使う</label>
+<div class="fields"><div><label>換算部分の色</label><div class="inline"><input type="checkbox" id="inheritColor"><label for="inheritColor">元の文字色</label><input type="color" id="customColor" value="#2563eb" aria-label="換算部分の色"></div></div><label>文字サイズ <output id="sizeValue"></output><input type="range" id="size" min="50" max="150" step="5"></label></div>
+<label class="check"><input type="checkbox" id="tooltip">ホバー時に換算詳細を表示する</label>
+</section>
+<section><h2>為替レート</h2>
+<div class="fields"><label>レートの取得方法<select id="rateMode"><option value="auto">自動取得</option><option value="manual">手動（固定レート）</option></select></label><label>上乗せ手数料 (%)<input id="fee" type="number" min="0" max="100" step="0.01"></label></div>
+<div id="autoPanel"><p id="rateStatus" class="hint">取得状態を確認中…</p><button type="button" class="secondary" id="refresh">今すぐレートを更新</button></div>
+<div id="manualPanel"><label>固定レート<textarea id="manualRates" rows="4" spellcheck="false" placeholder="USD=160&#10;EUR=175"></textarea></label><p class="hint">1行につき「元通貨=換算先通貨での1単位価格」。例: USD=160（換算先がJPYの場合）。設定されていない通貨は変換しません。</p></div>
+</section>
+<section><h2>除外設定</h2>
+<p class="hint">入力欄・選択欄・編集可能領域・非表示コードは常に変換対象外です。</p>
+<label class="check"><input id="excludeForm" type="checkbox">フォーム全体を除外 (form)</label>
+<label class="check"><input id="excludeButton" type="checkbox">ボタンを除外 (button / role=button)</label>
+<label class="check"><input id="excludeCode" type="checkbox">コード表示を除外 (pre / code / kbd / samp)</label>
+<label>追加の除外CSSセレクタ<textarea id="excludeSelectors" rows="4" spellcheck="false" placeholder=".product-sku&#10;#part-number"></textarea></label><p class="hint">1行に1つのCSSセレクタを入力。</p>
+<label>変換しないサイト<textarea id="sites" rows="4" spellcheck="false" placeholder="example.com&#10;shop.example.org"></textarea></label><p class="hint">1行に1つ、ドメイン名のみ。サブドメインも除外されます。</p>
+<div id="siteOverrides"></div>
+</section>
+<div class="savebar"><span id="status" role="status"></span><button class="secondary" type="button" id="reset">初期値に戻す</button><button type="submit" class="primary">設定を保存</button></div>
+</form>
+<aside><section class="preview"><h2>表示プレビュー</h2><p id="previewRate" class="hint"></p><div id="preview"></div><p class="hint">保存後、開いているWebページにも設定が反映されます。</p></section>
+<section><h2>検出テスト</h2><label>テスト文字列<textarea id="testText" rows="4" spellcheck="false">$1.0 / USD 12.50
+muRata GRM1555C1H472JE01D
+$0.025 / 1555C</textarea></label><div id="testResult"></div></section>
+<section class="about"><h2>この拡張機能について</h2><p>Auto Price Converter の通貨データ・設計を継承した非公式版。Webページのテキストは端末内で処理し、為替レートの取得時のみ外部APIへ接続します。</p><a href="https://github.com/Xerrion/auto-price-converter" target="_blank" rel="noreferrer">元プロジェクト (Xerrion)</a><br><a href="LICENSE" target="_blank">GPL-3.0-or-later ライセンス</a></section></aside>
+</div></main><script src="currencies.js"></script><script src="core.js"></script><script src="options.js"></script></body></html>

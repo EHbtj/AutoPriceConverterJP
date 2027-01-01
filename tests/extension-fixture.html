@@ -1,0 +1,5 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>通貨換算 実機確認</title><style>body{font:17px system-ui;margin:32px;line-height:1.7}section{border:1px solid #aaa;padding:16px;margin:12px 0}label{display:block}button{margin:8px}</style></head><body>
+<h1>実際の拡張機能の確認ページ</h1><p>拡張機能を読み込み、手動レート USD=160 / EUR=175、通貨コード検出OFF、桁数1にして確認してください。</p>
+<section><h2>換算対象</h2><p id="single">$1.0</p><p>Unit price: $0.025 / Total: $12.50</p><p>€1,234.56</p><p>USD 100 / 100 EUR（コード検出を有効にすると対象）</p><p id="dynamic">Dynamic: $5.00</p><button id="update">動的価格を変更</button></section>
+<section><h2>誤検出と除外</h2><p>muRata GRM1555C1H472JE01D</p><p>1555C / STM32F103C8T6 / ABC12USD34 / 1000</p><form><p>フォーム内: $12.50</p><label>入力欄<input value="$20"></label><label>テキストエリア<textarea>$30</textarea></label><label>選択欄<select><option>$40</option></select></label></form><div contenteditable="true">編集可能領域: $50</div><p class="sku">CSS除外例: $60</p><pre>$70</pre><button>$80</button></section>
+<script src="extension-fixture.js"></script></body></html>
