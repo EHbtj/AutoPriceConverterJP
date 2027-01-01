@@ -2,6 +2,17 @@
 window.mockSettings=APC.settings({rateMode:"manual",manualRates:"USD=160\nEUR=175",excludeSelectors:".sku"});
 const mockListeners=[];
 window.chrome={
+ i18n:{
+  getUILanguage:()=>"en-US",
+  getMessage:(key,args)=>({
+   baseRateLine:()=>`Base rate: ${args[0]} = ${args[1]}`,
+   effectiveRateLine:()=>`Effective rate: ${args[0]}`,
+   popupFee:()=>`Fee: ${args[0]}%`,
+   sourceLine:()=>`Source: ${args[0]}`,
+   manualSource:()=>"Manual",
+   estimateWarning:()=>"Estimated conversion. Your payment rate may differ."
+  })[key]()
+ },
  storage:{local:{get:async()=>({settings:window.mockSettings})},onChanged:{addListener:f=>mockListeners.push(f)}},
  runtime:{sendMessage:async()=>({rates:{USD:1,JPY:160,EUR:0.9}})}
 };

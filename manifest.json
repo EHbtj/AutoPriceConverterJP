@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Auto Price Converter JP",
   "version": "1.0.0",
-  "description": "通貨を日本円などに併記する非公式改良版",
+  "description": "__MSG_extensionDescription__",
   "permissions": [
     "storage",
     "activeTab",
@@ -17,7 +17,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "通貨換算 JP",
+    "default_title": "__MSG_appTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -36,6 +36,7 @@
         "https://*/*"
       ],
       "js": [
+        "i18n.js",
         "currencies.js",
         "core.js",
         "content.js"
@@ -48,5 +49,6 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  }
+  },
+  "default_locale": "en"
 }

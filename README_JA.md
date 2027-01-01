@@ -1,6 +1,10 @@
 # Auto Price Converter JP 1.0.0
 **Webページの外貨価格を、元の表記を残したまま日本円などで併記するChrome拡張機能**
 
+[English README](README.md)
+
+ポップアップ、詳細設定、ホバー時の換算詳細は Chrome の表示言語に従います。日本語の Chrome では日本語、それ以外では英語で表示されます。価格の数値形式は設定画面で個別に選べます。
+
 2027-01-01 / 非公式改良版 / GPL-3.0-or-later
 
 ## 1. インストール
@@ -179,8 +183,9 @@ python -m http.server 8000
 | core.js | 価格検出・換算・書式・設定 |
 | content.js | DOM走査・ホバー詳細・監視・復元 |
 | background.js | 為替API・キャッシュ・アラーム |
-| options.html / options.js | 日本語詳細設定 |
+| options.html / options.js | 日英対応の詳細設定 |
 | popup.html / popup.js | サイト単位の切り替え |
+| i18n.js / _locales/ | 日英の翻訳 |
 | ui.css | UIスタイル |
 | tests/ | ソース版に付属するテスト |
 | LICENSE / NOTICE.md | GPLライセンスと上流帰属 |

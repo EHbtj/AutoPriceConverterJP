@@ -47,7 +47,7 @@ test("tooltip appearance accepts custom settings and validates saved values",()=
   assert.equal(style["--apc-tooltip-detail-color"],"#123abc");
 });
 test("tooltip selections keep legacy defaults and preserve empty selections",()=>{
-  assert.deepEqual(APC.settings({tooltip:true}).tooltipItems,Object.keys(APC.tooltipFields));
+  assert.deepEqual(APC.settings({tooltip:true}).tooltipItems,APC.tooltipKeys);
   assert.deepEqual(APC.settings({tooltipItems:["fee","fee","unknown"]}).tooltipItems,["fee"]);
   assert.deepEqual(APC.settings({tooltipItems:[]}).tooltipItems,[]);
 });

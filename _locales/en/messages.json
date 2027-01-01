@@ -1,0 +1,543 @@
+{
+  "appTitle": {
+    "message": "Auto Price Converter JP"
+  },
+  "globalToggle": {
+    "message": "Enable automatic conversion"
+  },
+  "siteToggle": {
+    "message": "Convert on this site"
+  },
+  "clearSite": {
+    "message": "Clear site override"
+  },
+  "refreshRates": {
+    "message": "Refresh rates"
+  },
+  "openSettings": {
+    "message": "Settings"
+  },
+  "conversionBackground": {
+    "message": "Converted text background color"
+  },
+  "optionsTitle": {
+    "message": "Auto Price Converter JP – Settings"
+  },
+  "unofficial": {
+    "message": "Unofficial edition"
+  },
+  "basicSettings": {
+    "message": "General"
+  },
+  "enableConversion": {
+    "message": "Enable automatic conversion"
+  },
+  "targetCurrency": {
+    "message": "Target currency"
+  },
+  "inputNumberFormat": {
+    "message": "Source number format"
+  },
+  "inputUS": {
+    "message": "1,234.56 (Japan / US)"
+  },
+  "inputDE": {
+    "message": "1.234,56 (Europe)"
+  },
+  "inputFR": {
+    "message": "1 234,56 (France)"
+  },
+  "inputCH": {
+    "message": "1’234.56 (Switzerland)"
+  },
+  "detection": {
+    "message": "Currency detection"
+  },
+  "detectSymbols": {
+    "message": "Detect currency symbols ($$, €, £, CN¥, etc.)"
+  },
+  "detectCodes": {
+    "message": "Detect ISO currency codes (USD, EUR, etc.)"
+  },
+  "codeSpace": {
+    "message": "Require a space between the currency code and amount"
+  },
+  "textSymbols": {
+    "message": "Detect letter-based currency symbols (RM, kr, Rp, etc.)"
+  },
+  "detectionHint": {
+    "message": "By default, only currency symbols are detected to reduce false matches. Letter-based symbols require a space."
+  },
+  "dollarCurrency": {
+    "message": "Currency for $$"
+  },
+  "yenCurrency": {
+    "message": "Currency for ¥ / ￥"
+  },
+  "krCurrency": {
+    "message": "Currency for kr"
+  },
+  "display": {
+    "message": "Display"
+  },
+  "format": {
+    "message": "Display template"
+  },
+  "placeholderOriginal": {
+    "message": "Original price"
+  },
+  "placeholderConverted": {
+    "message": "Converted amount"
+  },
+  "placeholderSymbol": {
+    "message": "Currency symbol"
+  },
+  "placeholderCurrency": {
+    "message": "Target currency code"
+  },
+  "placeholderSource": {
+    "message": "Source currency"
+  },
+  "placeholderRate": {
+    "message": "Effective rate"
+  },
+  "decimalPlaces": {
+    "message": "Decimal places"
+  },
+  "outputNumberFormat": {
+    "message": "Converted number format"
+  },
+  "outputJP": {
+    "message": "Japan (1,234.56)"
+  },
+  "outputUS": {
+    "message": "US (1,234.56)"
+  },
+  "outputDE": {
+    "message": "Europe (1.234,56)"
+  },
+  "outputFR": {
+    "message": "France (1 234,56)"
+  },
+  "outputCH": {
+    "message": "Switzerland (1’234.56)"
+  },
+  "useGrouping": {
+    "message": "Use thousands separators"
+  },
+  "conversionColor": {
+    "message": "Converted text color"
+  },
+  "inheritColor": {
+    "message": "Use original text color"
+  },
+  "fontSize": {
+    "message": "Font size"
+  },
+  "bold": {
+    "message": "Bold"
+  },
+  "italic": {
+    "message": "Italic"
+  },
+  "underline": {
+    "message": "Underline"
+  },
+  "highlight": {
+    "message": "Highlight converted text"
+  },
+  "highlightDuration": {
+    "message": "Highlight duration"
+  },
+  "highlightAlways": {
+    "message": "Always"
+  },
+  "highlightBrief": {
+    "message": "About one second after conversion"
+  },
+  "enableTooltip": {
+    "message": "Show conversion details on hover"
+  },
+  "tooltipItems": {
+    "message": "Hover details"
+  },
+  "currencyStyle": {
+    "message": "Currency display"
+  },
+  "currencyCode": {
+    "message": "Currency code (USD, JPY)"
+  },
+  "currencySymbol": {
+    "message": "Currency symbol ($$, ¥)"
+  },
+  "symbolPosition": {
+    "message": "Currency symbol position in tooltip"
+  },
+  "symbolBefore": {
+    "message": "Before the amount (¥100)"
+  },
+  "symbolAfter": {
+    "message": "After the amount (100¥)"
+  },
+  "rateDecimalPlaces": {
+    "message": "Rate decimal places"
+  },
+  "rateDigitsAuto": {
+    "message": "Automatic (up to 10 significant digits)"
+  },
+  "tooltipItemsHint": {
+    "message": "Clear all items to hide the conversion details."
+  },
+  "reloadHint": {
+    "message": "Reload any open web pages after updating the extension."
+  },
+  "tooltipAppearance": {
+    "message": "Tooltip appearance"
+  },
+  "backgroundColor": {
+    "message": "Background color"
+  },
+  "textColor": {
+    "message": "Text color"
+  },
+  "tooltipSample": {
+    "message": "Base rate: 1 USD = 160 JPY"
+  },
+  "exchangeRates": {
+    "message": "Exchange rates"
+  },
+  "rateMode": {
+    "message": "Rate source"
+  },
+  "autoRates": {
+    "message": "Automatic"
+  },
+  "manualRatesMode": {
+    "message": "Manual (fixed rates)"
+  },
+  "extraFee": {
+    "message": "Additional fee (%)"
+  },
+  "checkingRates": {
+    "message": "Checking rate status…"
+  },
+  "refreshNow": {
+    "message": "Refresh rates now"
+  },
+  "fixedRates": {
+    "message": "Fixed rates"
+  },
+  "fixedRatesHint": {
+    "message": "Enter one rate per line as source currency=target amount per unit. For example, USD=160 with JPY as the target. Only currencies listed here are converted."
+  },
+  "exclusions": {
+    "message": "Exclusions"
+  },
+  "exclusionHint": {
+    "message": "Input fields, selection controls, editable areas, and hidden code are always excluded."
+  },
+  "excludeForms": {
+    "message": "Exclude entire forms (form)"
+  },
+  "excludeButtons": {
+    "message": "Exclude buttons (button / role=button)"
+  },
+  "excludeCode": {
+    "message": "Exclude code blocks (pre / code / kbd / samp)"
+  },
+  "extraSelectors": {
+    "message": "Additional CSS selectors to exclude"
+  },
+  "selectorsHint": {
+    "message": "Enter one CSS selector per line."
+  },
+  "excludedSites": {
+    "message": "Excluded sites"
+  },
+  "sitesHint": {
+    "message": "Enter one domain name per line. Subdomains are also excluded."
+  },
+  "resetSettings": {
+    "message": "Restore defaults"
+  },
+  "saveSettings": {
+    "message": "Save settings"
+  },
+  "preview": {
+    "message": "Preview"
+  },
+  "previewHint": {
+    "message": "Saved settings also apply to open web pages."
+  },
+  "detectionTest": {
+    "message": "Detection test"
+  },
+  "testInput": {
+    "message": "Test text"
+  },
+  "about": {
+    "message": "About this extension"
+  },
+  "aboutBody": {
+    "message": "This unofficial edition builds on the currency data and design of Auto Price Converter. It processes web page text on your device and contacts external APIs only to retrieve exchange rates."
+  },
+  "upstream": {
+    "message": "Original project (Xerrion)"
+  },
+  "license": {
+    "message": "GPL-3.0-or-later license"
+  },
+  "extensionDescription": {
+    "message": "An unofficial edition that displays prices in Japanese yen or another currency alongside the original."
+  },
+  "siteUnsupported": {
+    "message": "Conversion is unavailable on this page"
+  },
+  "webPagesOnly": {
+    "message": "Available on regular web pages."
+  },
+  "globalDisabled": {
+    "message": "Automatic conversion is turned off."
+  },
+  "siteEnabled": {
+    "message": "Enabled on this site"
+  },
+  "siteDisabled": {
+    "message": "Disabled on this site"
+  },
+  "popupTarget": {
+    "message": "Target: $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "automaticRates": {
+    "message": "Automatic rates"
+  },
+  "popupFee": {
+    "message": "Fee: $arg1$%",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupCached": {
+    "message": " (cached)"
+  },
+  "noRates": {
+    "message": "No rates retrieved"
+  },
+  "refreshing": {
+    "message": "Refreshing…"
+  },
+  "refreshFailed": {
+    "message": "Refresh failed: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "refreshed": {
+    "message": "Rates refreshed"
+  },
+  "digitCount": {
+    "message": "$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewRate": {
+    "message": "Example rate"
+  },
+  "manualSource": {
+    "message": "Manual"
+  },
+  "cacheSource": {
+    "message": "Cached rates"
+  },
+  "noUSDRate": {
+    "message": "No USD conversion rate"
+  },
+  "previewExcluded": {
+    "message": "Excluded"
+  },
+  "noMatches": {
+    "message": "No matches"
+  },
+  "originalRequired": {
+    "message": "Include {original} exactly once in the display template."
+  },
+  "convertedRequired": {
+    "message": "Include {converted} in the display template."
+  },
+  "invalidSelector": {
+    "message": "Invalid CSS selector: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidDomain": {
+    "message": "Enter only a domain name: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidRate": {
+    "message": "Check the fixed rate format: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOverrides": {
+    "message": "Site overrides"
+  },
+  "enabled": {
+    "message": "Enabled"
+  },
+  "disabled": {
+    "message": "Disabled"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "saveChanges": {
+    "message": "Save your changes"
+  },
+  "noAutomaticRates": {
+    "message": "No automatic rates available. You can switch to manual rates."
+  },
+  "cachedStatus": {
+    "message": "⚠ Using cached rates / "
+  },
+  "rateStatus": {
+    "message": "$arg1$  |  Rate date: $arg2$  |  Retrieved: $arg3$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "unknown": {
+    "message": "Unknown"
+  },
+  "unsaved": {
+    "message": "You have unsaved changes"
+  },
+  "saved": {
+    "message": "Settings saved"
+  },
+  "confirmReset": {
+    "message": "Restore all defaults? The changes take effect when you save."
+  },
+  "resetPending": {
+    "message": "Defaults restored. Save to apply them."
+  },
+  "fetching": {
+    "message": "Fetching rates…"
+  },
+  "fetchFailed": {
+    "message": "Could not retrieve rates: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltip_conversion": {
+    "message": "Conversion"
+  },
+  "tooltip_baseRate": {
+    "message": "Base rate"
+  },
+  "tooltip_fee": {
+    "message": "Fee"
+  },
+  "tooltip_effectiveRate": {
+    "message": "Effective rate"
+  },
+  "tooltip_source": {
+    "message": "Source"
+  },
+  "tooltip_rateDate": {
+    "message": "Rate date"
+  },
+  "tooltip_checkedAt": {
+    "message": "Retrieved"
+  },
+  "tooltip_stale": {
+    "message": "Cached rate warning"
+  },
+  "tooltip_disclaimer": {
+    "message": "Conversion estimate notice"
+  },
+  "baseRateLine": {
+    "message": "Base rate: $arg1$ = $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "effectiveRateLine": {
+    "message": "Effective rate: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sourceLine": {
+    "message": "Source: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rateDateLine": {
+    "message": "Rate date: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checkedAtLine": {
+    "message": "Retrieved: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cachedWarning": {
+    "message": "⚠ Cached exchange rate"
+  },
+  "estimateWarning": {
+    "message": "Estimated conversion. Your payment rate may differ."
+  }
+}

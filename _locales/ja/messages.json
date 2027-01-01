@@ -1,0 +1,543 @@
+{
+  "appTitle": {
+    "message": "通貨換算 JP"
+  },
+  "globalToggle": {
+    "message": "全体の自動換算"
+  },
+  "siteToggle": {
+    "message": "このサイトで換算"
+  },
+  "clearSite": {
+    "message": "サイト別設定を解除"
+  },
+  "refreshRates": {
+    "message": "レート更新"
+  },
+  "openSettings": {
+    "message": "詳細設定"
+  },
+  "conversionBackground": {
+    "message": "換算部分の背景色"
+  },
+  "optionsTitle": {
+    "message": "通貨換算 JP – 設定"
+  },
+  "unofficial": {
+    "message": "Auto Price Converter JP · 非公式改良版"
+  },
+  "basicSettings": {
+    "message": "基本設定"
+  },
+  "enableConversion": {
+    "message": "自動換算を有効にする"
+  },
+  "targetCurrency": {
+    "message": "換算先通貨"
+  },
+  "inputNumberFormat": {
+    "message": "入力側の数値形式"
+  },
+  "inputUS": {
+    "message": "1,234.56（日本・米国）"
+  },
+  "inputDE": {
+    "message": "1.234,56（欧州）"
+  },
+  "inputFR": {
+    "message": "1 234,56（フランス）"
+  },
+  "inputCH": {
+    "message": "1'234.56（スイス）"
+  },
+  "detection": {
+    "message": "通貨の検出"
+  },
+  "detectSymbols": {
+    "message": "通貨記号を検出（$$、€、£、CN¥ など）"
+  },
+  "detectCodes": {
+    "message": "ISO通貨コードを検出（USD、EUR など）"
+  },
+  "codeSpace": {
+    "message": "通貨コードと金額の間の空白を必須にする"
+  },
+  "textSymbols": {
+    "message": "文字ベースの通貨記号も検出（RM、kr、Rp など）"
+  },
+  "detectionHint": {
+    "message": "誤検出を抑えるため初期値は記号のみ。文字ベースの記号は空白必須です。"
+  },
+  "dollarCurrency": {
+    "message": "$$ の通貨"
+  },
+  "yenCurrency": {
+    "message": "¥ / ￥ の通貨"
+  },
+  "krCurrency": {
+    "message": "kr の通貨"
+  },
+  "display": {
+    "message": "表示形式"
+  },
+  "format": {
+    "message": "表示フォーマット"
+  },
+  "placeholderOriginal": {
+    "message": "元の価格"
+  },
+  "placeholderConverted": {
+    "message": "換算額"
+  },
+  "placeholderSymbol": {
+    "message": "通貨記号"
+  },
+  "placeholderCurrency": {
+    "message": "換算先コード"
+  },
+  "placeholderSource": {
+    "message": "元通貨"
+  },
+  "placeholderRate": {
+    "message": "適用レート"
+  },
+  "decimalPlaces": {
+    "message": "小数点以下"
+  },
+  "outputNumberFormat": {
+    "message": "換算額の数値形式"
+  },
+  "outputJP": {
+    "message": "日本（1,234.56）"
+  },
+  "outputUS": {
+    "message": "米国（1,234.56）"
+  },
+  "outputDE": {
+    "message": "欧州（1.234,56）"
+  },
+  "outputFR": {
+    "message": "フランス（1 234,56）"
+  },
+  "outputCH": {
+    "message": "スイス（1'234.56）"
+  },
+  "useGrouping": {
+    "message": "3桁区切りを使う"
+  },
+  "conversionColor": {
+    "message": "換算部分の色"
+  },
+  "inheritColor": {
+    "message": "元の文字色"
+  },
+  "fontSize": {
+    "message": "文字サイズ"
+  },
+  "bold": {
+    "message": "太字"
+  },
+  "italic": {
+    "message": "斜体"
+  },
+  "underline": {
+    "message": "下線"
+  },
+  "highlight": {
+    "message": "換算部分に背景色を付ける"
+  },
+  "highlightDuration": {
+    "message": "背景色の表示時間"
+  },
+  "highlightAlways": {
+    "message": "常に表示"
+  },
+  "highlightBrief": {
+    "message": "換算直後の約1秒"
+  },
+  "enableTooltip": {
+    "message": "ホバー時に換算詳細を表示する"
+  },
+  "tooltipItems": {
+    "message": "ホバー時の表示項目"
+  },
+  "currencyStyle": {
+    "message": "通貨の表記"
+  },
+  "currencyCode": {
+    "message": "通貨コード（USD・JPY）"
+  },
+  "currencySymbol": {
+    "message": "通貨記号（$$・¥）"
+  },
+  "symbolPosition": {
+    "message": "ホバー時の通貨記号の位置"
+  },
+  "symbolBefore": {
+    "message": "数字の前（¥100）"
+  },
+  "symbolAfter": {
+    "message": "数字の後ろ（100¥）"
+  },
+  "rateDecimalPlaces": {
+    "message": "レートの小数点以下"
+  },
+  "rateDigitsAuto": {
+    "message": "自動（有効数字10桁まで）"
+  },
+  "tooltipItemsHint": {
+    "message": "項目をすべて外すと、換算詳細は表示されません。"
+  },
+  "reloadHint": {
+    "message": "拡張機能を更新した直後は、すでに開いているWebページを一度再読み込みしてください。"
+  },
+  "tooltipAppearance": {
+    "message": "ホバー時の表示スタイル"
+  },
+  "backgroundColor": {
+    "message": "背景色"
+  },
+  "textColor": {
+    "message": "文字色"
+  },
+  "tooltipSample": {
+    "message": "基準レート 1 USD = 160 JPY"
+  },
+  "exchangeRates": {
+    "message": "為替レート"
+  },
+  "rateMode": {
+    "message": "レートの取得方法"
+  },
+  "autoRates": {
+    "message": "自動取得"
+  },
+  "manualRatesMode": {
+    "message": "手動（固定レート）"
+  },
+  "extraFee": {
+    "message": "上乗せ手数料 (%)"
+  },
+  "checkingRates": {
+    "message": "取得状態を確認中…"
+  },
+  "refreshNow": {
+    "message": "今すぐレートを更新"
+  },
+  "fixedRates": {
+    "message": "固定レート"
+  },
+  "fixedRatesHint": {
+    "message": "1行につき「元通貨=換算先通貨での1単位価格」。例: USD=160（換算先がJPYの場合）。設定されていない通貨は変換しません。"
+  },
+  "exclusions": {
+    "message": "除外設定"
+  },
+  "exclusionHint": {
+    "message": "入力欄・選択欄・編集可能領域・非表示コードは常に変換対象外です。"
+  },
+  "excludeForms": {
+    "message": "フォーム全体を除外 (form)"
+  },
+  "excludeButtons": {
+    "message": "ボタンを除外 (button / role=button)"
+  },
+  "excludeCode": {
+    "message": "コード表示を除外 (pre / code / kbd / samp)"
+  },
+  "extraSelectors": {
+    "message": "追加の除外CSSセレクタ"
+  },
+  "selectorsHint": {
+    "message": "1行に1つのCSSセレクタを入力。"
+  },
+  "excludedSites": {
+    "message": "変換しないサイト"
+  },
+  "sitesHint": {
+    "message": "1行に1つ、ドメイン名のみ。サブドメインも除外されます。"
+  },
+  "resetSettings": {
+    "message": "初期値に戻す"
+  },
+  "saveSettings": {
+    "message": "設定を保存"
+  },
+  "preview": {
+    "message": "表示プレビュー"
+  },
+  "previewHint": {
+    "message": "保存後、開いているWebページにも設定が反映されます。"
+  },
+  "detectionTest": {
+    "message": "検出テスト"
+  },
+  "testInput": {
+    "message": "テスト文字列"
+  },
+  "about": {
+    "message": "この拡張機能について"
+  },
+  "aboutBody": {
+    "message": "Auto Price Converter の通貨データ・設計を継承した非公式版。Webページのテキストは端末内で処理し、為替レートの取得時のみ外部APIへ接続します。"
+  },
+  "upstream": {
+    "message": "元プロジェクト (Xerrion)"
+  },
+  "license": {
+    "message": "GPL-3.0-or-later ライセンス"
+  },
+  "extensionDescription": {
+    "message": "通貨を日本円などに併記する非公式改良版"
+  },
+  "siteUnsupported": {
+    "message": "このページは対象外"
+  },
+  "webPagesOnly": {
+    "message": "通常のWebページで使用できます。"
+  },
+  "globalDisabled": {
+    "message": "全体が無効です。"
+  },
+  "siteEnabled": {
+    "message": "このサイトで有効"
+  },
+  "siteDisabled": {
+    "message": "このサイトで無効"
+  },
+  "popupTarget": {
+    "message": "換算先: $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "automaticRates": {
+    "message": "自動レート"
+  },
+  "popupFee": {
+    "message": "手数料: $arg1$%",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupCached": {
+    "message": "（キャッシュ）"
+  },
+  "noRates": {
+    "message": "レート未取得"
+  },
+  "refreshing": {
+    "message": "更新中…"
+  },
+  "refreshFailed": {
+    "message": "更新失敗: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "refreshed": {
+    "message": "更新しました"
+  },
+  "digitCount": {
+    "message": "$arg1$ 桁",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "previewRate": {
+    "message": "サンプル（仮のレート）"
+  },
+  "manualSource": {
+    "message": "手動設定"
+  },
+  "cacheSource": {
+    "message": "キャッシュ"
+  },
+  "noUSDRate": {
+    "message": "USDの換算レートなし"
+  },
+  "previewExcluded": {
+    "message": "対象外"
+  },
+  "noMatches": {
+    "message": "検出なし"
+  },
+  "originalRequired": {
+    "message": "表示フォーマットには {original} を1回だけ指定してください。"
+  },
+  "convertedRequired": {
+    "message": "表示フォーマットには {converted} が必要です。"
+  },
+  "invalidSelector": {
+    "message": "無効なCSSセレクタ: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidDomain": {
+    "message": "ドメイン名のみ入力してください: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "invalidRate": {
+    "message": "固定レートの書式を確認してください: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteOverrides": {
+    "message": "サイト別上書き設定"
+  },
+  "enabled": {
+    "message": "有効"
+  },
+  "disabled": {
+    "message": "無効"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "saveChanges": {
+    "message": "変更を保存してください"
+  },
+  "noAutomaticRates": {
+    "message": "自動レート未取得。手動設定に切り替えられます。"
+  },
+  "cachedStatus": {
+    "message": "⚠ キャッシュ利用中 / "
+  },
+  "rateStatus": {
+    "message": "$arg1$  ｜  レート日: $arg2$  ｜  取得: $arg3$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      },
+      "arg3": {
+        "content": "$3"
+      }
+    }
+  },
+  "unknown": {
+    "message": "不明"
+  },
+  "unsaved": {
+    "message": "未保存の変更があります"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "confirmReset": {
+    "message": "全設定を初期値に戻しますか？（保存すると反映されます）"
+  },
+  "resetPending": {
+    "message": "初期値に戻しました。保存してください。"
+  },
+  "fetching": {
+    "message": "通信中…"
+  },
+  "fetchFailed": {
+    "message": "取得失敗: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "tooltip_conversion": {
+    "message": "換算結果"
+  },
+  "tooltip_baseRate": {
+    "message": "基準レート"
+  },
+  "tooltip_fee": {
+    "message": "手数料"
+  },
+  "tooltip_effectiveRate": {
+    "message": "適用レート"
+  },
+  "tooltip_source": {
+    "message": "取得元"
+  },
+  "tooltip_rateDate": {
+    "message": "レート日付"
+  },
+  "tooltip_checkedAt": {
+    "message": "取得日時"
+  },
+  "tooltip_stale": {
+    "message": "キャッシュ利用の注意"
+  },
+  "tooltip_disclaimer": {
+    "message": "参考換算額の注意"
+  },
+  "baseRateLine": {
+    "message": "基準レート: $arg1$ = $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "effectiveRateLine": {
+    "message": "適用レート: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "sourceLine": {
+    "message": "取得元: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "rateDateLine": {
+    "message": "レート日付: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "checkedAtLine": {
+    "message": "取得日時: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cachedWarning": {
+    "message": "⚠ キャッシュされたレート"
+  },
+  "estimateWarning": {
+    "message": "参考換算額（決済レートとは異なる場合があります）"
+  }
+}

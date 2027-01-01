@@ -1,22 +1,23 @@
-/* GPL-3.0-or-later. Japanese settings UI, 2027-01-01. */
+/* GPL-3.0-or-later. Settings UI, 2027-01-01. */
+APCI18n.localizePage();
 const $=id=>document.getElementById(id);
 const form=$("form"), status=$("status");
 const bools=["enabled","detectSymbols","detectCodes","codeSpace","textSymbols","group","highlight","bold","italic","underline","tooltip","excludeForm","excludeButton","excludeCode"];
 const fields=["target","inputLocale","dollar","yen","kr","format","digits","outputLocale","size","backgroundColor","highlightDuration","tooltipRateDigits","tooltipCurrencyStyle","tooltipSymbolPosition","tooltipBackgroundColor","tooltipColor","tooltipSize","rateMode","fee","manualRates","excludeSelectors","sites"];
-const tooltipChoices=Object.entries(APC.tooltipFields).map(([key,name])=>{
+const tooltipChoices=APC.tooltipKeys.map(key=>{
   const label=document.createElement("label");label.className="check";
   const input=document.createElement("input");input.type="checkbox";
-  label.append(input,name);$("tooltipChoices").append(label);
+  label.append(input,APCI18n.message("tooltip_"+key));$("tooltipChoices").append(label);
   return [key,input];
 });
 let original=APC.settings(), cache=null;
-const displayNames=new Intl.DisplayNames(["ja"],{type:"currency"});
+const displayNames=new Intl.DisplayNames([APCI18n.locale],{type:"currency"});
 function choices(id,codes){for(const code of codes){const opt=document.createElement("option");opt.value=code;opt.textContent=code+" — "+displayNames.of(code);$(id).append(opt)}}
 choices("target",APC.codes);choices("dollar",["USD","CAD","AUD","NZD","MXN","SGD","HKD"]);
 choices("yen",["JPY","CNY"]);choices("kr",["SEK","NOK","DKK","ISK"]);
 for(const [id,max] of [["digits",6],["tooltipRateDigits",12]]){
   for(let i=0;i<=max;i++){
-    const opt=document.createElement("option");opt.value=i;opt.textContent=i+" 桁";$(id).append(opt);
+    const opt=document.createElement("option");opt.value=i;opt.textContent=APCI18n.message("digitCount", i);$(id).append(opt);
   }
 }
 function populate(s){
@@ -52,7 +53,7 @@ function render(){
   const sampleData=s.rateMode==="auto"&&cache?.rates?cache:{rates:{USD:1,JPY:160,EUR:0.92}};
   const usingExample=s.rateMode==="auto"&&!cache?.rates;
   const sampleRate=s.rateMode==="manual"?APC.manual(s.manualRates).USD:sampleData.rates[s.target]/sampleData.rates.USD;
-  $("previewRate").textContent=(usingExample?"サンプル（仮のレート）":s.rateMode==="manual"?"手動設定":"キャッシュ")+": "+(Number.isFinite(sampleRate)?"1 USD = "+Number(sampleRate.toPrecision(8))+" "+s.target:"USDの換算レートなし");
+  $("previewRate").textContent=(usingExample?APCI18n.message("previewRate"):s.rateMode==="manual"?APCI18n.message("manualSource"):APCI18n.message("cacheSource"))+": "+(Number.isFinite(sampleRate)?"1 USD = "+Number(sampleRate.toPrecision(8))+" "+s.target:APCI18n.message("noUSDRate"));
   $("preview").replaceChildren();
   for(const source of ["$0.0035","$0.025","$1.0","$12.50","$1,250.00"]){
     const m=APC.detector(APC.settings({...s,detectSymbols:true,dollar:"USD",inputLocale:"en-US"}))(source)[0];
@@ -60,7 +61,7 @@ function render(){
     const row=document.createElement("div");row.className="previewLine";
     const left=document.createElement("span");left.textContent=source;
     const right=document.createElement("div");
-    if(!r)right.textContent=source+" (対象外)";
+    if(!r)right.textContent=source+" ("+APCI18n.message("previewExcluded")+")";
     else for(const seg of r.segments){
       const span=document.createElement("span");
       span.textContent=seg.text;
@@ -74,45 +75,45 @@ function render(){
   }
   const detected=APC.detector(s)($("testText").value);
   $("testResult").replaceChildren();
-  if(!detected.length)$("testResult").textContent="検出なし";
+  if(!detected.length)$("testResult").textContent=APCI18n.message("noMatches");
   for(const m of detected){const div=document.createElement("div");div.className="testItem";div.textContent=m.original+" → "+m.amount+" "+m.currency;$("testResult").append(div)}
 }
 function setStatus(text,kind="success"){status.textContent=text;status.className=kind}
 function validation(s){
-  if($("format").value.split("{original}").length!==2)return "表示フォーマットには {original} を1回だけ指定してください。";
-  if(!$("format").value.includes("{converted}"))return "表示フォーマットには {converted} が必要です。";
-  for(const line of s.excludeSelectors.split(/\r?\n/)){if(line.trim())try{document.documentElement.matches(line.trim())}catch{return "無効なCSSセレクタ: "+line}}
-  for(const line of s.sites.split(/\r?\n/)){if(line.trim()&&!/^(?:\*\.)?[a-z0-9.-]+$/i.test(line.trim()))return "ドメイン名のみ入力してください: "+line}
-  if(s.rateMode==="manual")for(const line of s.manualRates.split(/\r?\n/)){if(line.trim()&&!Object.keys(APC.manual(line)).length)return "固定レートの書式を確認してください: "+line}
+  if($("format").value.split("{original}").length!==2)return APCI18n.message("originalRequired");
+  if(!$("format").value.includes("{converted}"))return APCI18n.message("convertedRequired");
+  for(const line of s.excludeSelectors.split(/\r?\n/)){if(line.trim())try{document.documentElement.matches(line.trim())}catch{return APCI18n.message("invalidSelector", line)}}
+  for(const line of s.sites.split(/\r?\n/)){if(line.trim()&&!/^(?:\*\.)?[a-z0-9.-]+$/i.test(line.trim()))return APCI18n.message("invalidDomain", line)}
+  if(s.rateMode==="manual")for(const line of s.manualRates.split(/\r?\n/)){if(line.trim()&&!Object.keys(APC.manual(line)).length)return APCI18n.message("invalidRate", line)}
   return null;
 }
 function siteRules(){
   const el=$("siteOverrides");el.replaceChildren();
   const entries=Object.entries(original.siteRules||{});
   if(!entries.length)return;
-  const label=document.createElement("label");label.textContent="サイト別上書き設定";el.append(label);
+  const label=document.createElement("label");label.textContent=APCI18n.message("siteOverrides");el.append(label);
   for(const [host,val] of entries){
     const row=document.createElement("div");row.className="siteRule";
-    const span=document.createElement("span");span.textContent=host+" — "+(val?"有効":"無効");
-    const b=document.createElement("button");b.type="button";b.textContent="削除";
-    b.onclick=()=>{delete original.siteRules[host];siteRules();setStatus("変更を保存してください")};row.append(span,b);el.append(row);
+    const span=document.createElement("span");span.textContent=host+" — "+(val?APCI18n.message("enabled"):APCI18n.message("disabled"));
+    const b=document.createElement("button");b.type="button";b.textContent=APCI18n.message("remove");
+    b.onclick=()=>{delete original.siteRules[host];siteRules();setStatus(APCI18n.message("saveChanges"))};row.append(span,b);el.append(row);
   }
 }
 function rateStatus(data){
-  if(!data?.rates||!Object.keys(data.rates).length){$("rateStatus").textContent="自動レート未取得。手動設定に切り替えられます。";return}
-  $("rateStatus").textContent=(data.stale?"⚠ キャッシュ利用中 / ":"")+data.source+"  ｜  レート日: "+(data.date||"不明")+"  ｜  取得: "+new Date(data.checkedAt).toLocaleString("ja-JP");
+  if(!data?.rates||!Object.keys(data.rates).length){$("rateStatus").textContent=APCI18n.message("noAutomaticRates");return}
+  $("rateStatus").textContent=(data.stale?APCI18n.message("cachedStatus"):"")+APCI18n.message("rateStatus", data.source, data.date||APCI18n.message("unknown"), new Date(data.checkedAt).toLocaleString(APCI18n.locale));
 }
-form.addEventListener("input",()=>{render();setStatus("未保存の変更があります","warning")});
+form.addEventListener("input",()=>{render();setStatus(APCI18n.message("unsaved"),"warning")});
 $("testText").addEventListener("input",render);
 form.addEventListener("submit",async e=>{
   e.preventDefault();const s=read(),err=validation(s);
   if(err){setStatus(err,"warning");return}
-  try{await chrome.storage.local.set({settings:s});original=s;setStatus("保存しました");siteRules()}catch(e){setStatus(String(e),"warning")}
+  try{await chrome.storage.local.set({settings:s});original=s;setStatus(APCI18n.message("saved"));siteRules()}catch(e){setStatus(String(e),"warning")}
 });
-$("reset").onclick=()=>{if(!confirm("全設定を初期値に戻しますか？（保存すると反映されます）"))return;original=APC.settings();populate(original);siteRules();setStatus("初期値に戻しました。保存してください。","warning")};
+$("reset").onclick=()=>{if(!confirm(APCI18n.message("confirmReset")))return;original=APC.settings();populate(original);siteRules();setStatus(APCI18n.message("resetPending"),"warning")};
 $("refresh").onclick=async()=>{
-  $("refresh").disabled=true;$("rateStatus").textContent="通信中…";
-  try{cache=await chrome.runtime.sendMessage({type:"GET_RATES",force:true});rateStatus(cache);render()}catch(e){$("rateStatus").textContent="取得失敗: "+e}
+  $("refresh").disabled=true;$("rateStatus").textContent=APCI18n.message("fetching");
+  try{cache=await chrome.runtime.sendMessage({type:"GET_RATES",force:true});rateStatus(cache);render()}catch(e){$("rateStatus").textContent=APCI18n.message("fetchFailed", e)}
   finally{$("refresh").disabled=false}
 };
 (async()=>{const data=await chrome.storage.local.get(["settings","ratesCache"]);original=APC.settings(data.settings);cache=data.ratesCache;populate(original);siteRules();rateStatus(cache)})().catch(e=>setStatus(String(e),"warning"));

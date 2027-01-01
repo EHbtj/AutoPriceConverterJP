@@ -230,6 +230,7 @@
   function ensureTooltip(){
     if(host?.isConnected)return;
     host=document.createElement("div");host.setAttribute("data-apc-jp-tooltip","");
+    host.lang=APCI18n.locale;
     host.style.cssText="all:initial!important;position:fixed!important;z-index:2147483647!important;pointer-events:none!important;display:none!important;inset:auto!important";
     const shadow=host.attachShadow({mode:"closed"});
     const style=document.createElement("style");
@@ -243,7 +244,7 @@
     const {match,result}=item;
     const includes=key=>s.tooltipItems.includes(key);
     const digits=s.tooltipRateDigits;
-    const rateFormat=new Intl.NumberFormat("ja-JP",digits==="auto"
+    const rateFormat=new Intl.NumberFormat(APCI18n.locale,digits==="auto"
       ?{maximumSignificantDigits:10}
       :{minimumFractionDigits:digits,maximumFractionDigits:digits});
     const withCurrency=(amount,code)=>{
@@ -253,18 +254,18 @@
     };
     const manual=s.rateMode==="manual";
     const lines=[];
-    if(includes("baseRate"))lines.push("基準レート: "+withCurrency(1,match.currency)+" = "+withCurrency(rateFormat.format(result.raw),s.target));
+    if(includes("baseRate"))lines.push(APCI18n.message("baseRateLine", withCurrency(1,match.currency), withCurrency(rateFormat.format(result.raw),s.target)));
     const applied=[];
-    if(includes("fee"))applied.push("手数料: "+s.fee+"%");
-    if(includes("effectiveRate"))applied.push("適用レート: "+rateFormat.format(result.effective));
+    if(includes("fee"))applied.push(APCI18n.message("popupFee", s.fee));
+    if(includes("effectiveRate"))applied.push(APCI18n.message("effectiveRateLine", rateFormat.format(result.effective)));
     if(applied.length)lines.push(applied.join("　"));
-    if(includes("source"))lines.push("取得元: "+(manual?"手動設定":rates?.source||"不明"));
+    if(includes("source"))lines.push(APCI18n.message("sourceLine", manual?APCI18n.message("manualSource"):rates?.source||APCI18n.message("unknown")));
     if(!manual){
-      if(includes("rateDate"))lines.push("レート日付: "+(rates?.date||"不明"));
-      if(includes("checkedAt"))lines.push("取得日時: "+(rates?.checkedAt?new Date(rates.checkedAt).toLocaleString("ja-JP"):"不明"));
-      if(includes("stale")&&(rates?.stale||Date.now()-rates?.checkedAt>24*3600000))lines.push("⚠ キャッシュされたレート");
+      if(includes("rateDate"))lines.push(APCI18n.message("rateDateLine", rates?.date||APCI18n.message("unknown")));
+      if(includes("checkedAt"))lines.push(APCI18n.message("checkedAtLine", rates?.checkedAt?new Date(rates.checkedAt).toLocaleString(APCI18n.locale):APCI18n.message("unknown")));
+      if(includes("stale")&&(rates?.stale||Date.now()-rates?.checkedAt>24*3600000))lines.push(APCI18n.message("cachedWarning"));
     }
-    if(includes("disclaimer"))lines.push("参考換算額（決済レートとは異なる場合があります）");
+    if(includes("disclaimer"))lines.push(APCI18n.message("estimateWarning"));
     const showConversion=includes("conversion");
     if(!showConversion&&!lines.length)return;
     ensureTooltip();

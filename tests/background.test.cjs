@@ -43,3 +43,27 @@ test("manifest resources exist and use Manifest V3",()=>{
  assert.equal(m.manifest_version,3);
  for(const f of [m.background.service_worker,m.action.default_popup,m.options_ui.page,...m.content_scripts[0].js])assert.ok(fs.existsSync(path.join(root,f)),f);
 });
+
+test("English and Japanese catalogs cover extension messages",()=>{
+ const read=file=>fs.readFileSync(path.join(root,file),"utf8");
+ const manifest=JSON.parse(read("manifest.json"));
+ const catalogs=["en","ja"].map(locale=>JSON.parse(read(`_locales/${locale}/messages.json`)));
+ assert.equal(manifest.default_locale,"en");
+ const keys=new Set(Object.keys(catalogs[0]));
+ for(const catalog of catalogs){
+  assert.deepEqual(new Set(Object.keys(catalog)),keys);
+  for(const [key,entry] of Object.entries(catalog)){
+   assert.ok(entry.message.trim(),key);
+   const placeholders=Array.from(entry.message.matchAll(/\$(arg\d+)\$/g),match=>match[1]);
+   assert.deepEqual(new Set(placeholders),new Set(Object.keys(entry.placeholders??{})),key);
+  }
+ }
+ for(const file of ["manifest.json","popup.html","options.html","popup.js","options.js","content.js"]){
+  for(const match of read(file).matchAll(/__MSG_(\w+)__|data-i18n(?:-label)?="(\w+)"|APCI18n\.message\("(\w+)"/g)){
+   const key=match[1]??match[2]??match[3];
+   if(key!=="tooltip_")assert.ok(keys.has(key),`${file}: ${key}`);
+  }
+ }
+ const core=read("core.js").match(/const tooltipKeys = Object\.freeze\(\[([^\]]+)\]/)[1];
+ for(const [,key] of core.matchAll(/"(\w+)"/g))assert.ok(keys.has("tooltip_"+key),key);
+});

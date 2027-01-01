@@ -1,83 +1,83 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>通貨換算 JP – 設定</title><link rel="stylesheet" href="ui.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n="optionsTitle">Auto Price Converter JP – Settings</title><link rel="stylesheet" href="ui.css"></head>
 <body class="options"><main>
-<header><div class="logo">¥</div><div><h1>通貨換算 JP</h1><p>Auto Price Converter JP · 非公式改良版</p></div><span class="version">v1.0.0</span></header>
+<header><div class="logo">¥</div><div><h1><span data-i18n="appTitle">Auto Price Converter JP</span></h1><p><span data-i18n="unofficial">Unofficial edition</span></p></div><span class="version">v1.0.0</span></header>
 <div class="layout">
 <form id="form">
-<section><h2>基本設定</h2>
-<label class="check"><input type="checkbox" id="enabled">自動換算を有効にする</label>
-<div class="fields"><label>換算先通貨<select id="target"></select></label>
-<label>入力側の数値形式<select id="inputLocale"><option value="en-US">1,234.56（日本・米国）</option><option value="de-DE">1.234,56（欧州）</option><option value="fr-FR">1 234,56（フランス）</option><option value="de-CH">1'234.56（スイス）</option></select></label></div>
+<section><h2><span data-i18n="basicSettings">General</span></h2>
+<label class="check"><input type="checkbox" id="enabled"><span data-i18n="enableConversion">Enable automatic conversion</span></label>
+<div class="fields"><label><span data-i18n="targetCurrency">Target currency</span><select id="target"></select></label>
+<label><span data-i18n="inputNumberFormat">Source number format</span><select id="inputLocale"><option value="en-US" data-i18n="inputUS">1,234.56 (Japan / US)</option><option value="de-DE" data-i18n="inputDE">1.234,56 (Europe)</option><option value="fr-FR" data-i18n="inputFR">1 234,56 (France)</option><option value="de-CH" data-i18n="inputCH">1’234.56 (Switzerland)</option></select></label></div>
 </section>
-<section><h2>通貨の検出</h2>
-<label class="check"><input type="checkbox" id="detectSymbols">通貨記号を検出（$、€、£、CN¥ など）</label>
-<label class="check"><input type="checkbox" id="detectCodes">ISO通貨コードを検出（USD、EUR など）</label>
-<label class="check indent"><input type="checkbox" id="codeSpace">通貨コードと金額の間の空白を必須にする</label>
-<label class="check"><input type="checkbox" id="textSymbols">文字ベースの通貨記号も検出（RM、kr、Rp など）</label><p class="hint">誤検出を抑えるため初期値は記号のみ。文字ベースの記号は空白必須です。</p>
-<div class="fields three"><label>$ の通貨<select id="dollar"></select></label><label>¥ / ￥ の通貨<select id="yen"></select></label><label>kr の通貨<select id="kr"></select></label></div>
+<section><h2><span data-i18n="detection">Currency detection</span></h2>
+<label class="check"><input type="checkbox" id="detectSymbols"><span data-i18n="detectSymbols">Detect currency symbols ($, €, £, CN¥, etc.)</span></label>
+<label class="check"><input type="checkbox" id="detectCodes"><span data-i18n="detectCodes">Detect ISO currency codes (USD, EUR, etc.)</span></label>
+<label class="check indent"><input type="checkbox" id="codeSpace"><span data-i18n="codeSpace">Require a space between the currency code and amount</span></label>
+<label class="check"><input type="checkbox" id="textSymbols"><span data-i18n="textSymbols">Detect letter-based currency symbols (RM, kr, Rp, etc.)</span></label><p class="hint"><span data-i18n="detectionHint">By default, only currency symbols are detected to reduce false matches. Letter-based symbols require a space.</span></p>
+<div class="fields three"><label><span data-i18n="dollarCurrency">Currency for $</span><select id="dollar"></select></label><label><span data-i18n="yenCurrency">Currency for ¥ / ￥</span><select id="yen"></select></label><label><span data-i18n="krCurrency">Currency for kr</span><select id="kr"></select></label></div>
 </section>
-<section><h2>表示形式</h2>
-<label>表示フォーマット<input type="text" id="format" required></label>
-<p class="hint"><code>{original}</code> 元の価格　<code>{converted}</code> 換算額　<code>{symbol}</code> 通貨記号　<code>{currency}</code> 換算先コード　<code>{source}</code> 元通貨　<code>{rate}</code> 適用レート</p>
-<div class="fields"><label>小数点以下<select id="digits"></select></label><label>換算額の数値形式<select id="outputLocale"><option value="ja-JP">日本（1,234.56）</option><option value="en-US">米国（1,234.56）</option><option value="de-DE">欧州（1.234,56）</option><option value="fr-FR">フランス（1&#8239;234,56）</option><option value="de-CH">スイス（1'234.56）</option></select></label></div>
-<label class="check"><input id="group" type="checkbox">3桁区切りを使う</label>
-<div class="fields"><div><label>換算部分の色</label><div class="inline"><input type="checkbox" id="inheritColor"><label for="inheritColor">元の文字色</label><input type="color" id="customColor" value="#2563eb" aria-label="換算部分の色"></div></div><label>文字サイズ <output id="sizeValue"></output><input type="range" id="size" min="50" max="150" step="5"></label></div>
+<section><h2><span data-i18n="display">Display</span></h2>
+<label><span data-i18n="format">Display template</span><input type="text" id="format" required></label>
+<p class="hint"><code>{original}</code> <span data-i18n="placeholderOriginal">Original price</span>　<code>{converted}</code> <span data-i18n="placeholderConverted">Converted amount</span>　<code>{symbol}</code> <span data-i18n="placeholderSymbol">Currency symbol</span>　<code>{currency}</code> <span data-i18n="placeholderCurrency">Target currency code</span>　<code>{source}</code> <span data-i18n="placeholderSource">Source currency</span>　<code>{rate}</code> <span data-i18n="placeholderRate">Effective rate</span></p>
+<div class="fields"><label><span data-i18n="decimalPlaces">Decimal places</span><select id="digits"></select></label><label><span data-i18n="outputNumberFormat">Converted number format</span><select id="outputLocale"><option value="ja-JP" data-i18n="outputJP">Japan (1,234.56)</option><option value="en-US" data-i18n="outputUS">US (1,234.56)</option><option value="de-DE" data-i18n="outputDE">Europe (1.234,56)</option><option value="fr-FR" data-i18n="outputFR">France (1 234,56)</option><option value="de-CH" data-i18n="outputCH">Switzerland (1’234.56)</option></select></label></div>
+<label class="check"><input id="group" type="checkbox"><span data-i18n="useGrouping">Use thousands separators</span></label>
+<div class="fields"><div><label><span data-i18n="conversionColor">Converted text color</span></label><div class="inline"><input type="checkbox" id="inheritColor"><label for="inheritColor"><span data-i18n="inheritColor">Use original text color</span></label><input type="color" id="customColor" value="#2563eb" aria-label="Converted text color" data-i18n-label="conversionColor"></div></div><label><span data-i18n="fontSize">Font size</span> <output id="sizeValue"></output><input type="range" id="size" min="50" max="150" step="5"></label></div>
 <div class="fields three">
-<label class="check"><input type="checkbox" id="bold">太字</label>
-<label class="check"><input type="checkbox" id="italic">斜体</label>
-<label class="check"><input type="checkbox" id="underline">下線</label>
+<label class="check"><input type="checkbox" id="bold"><span data-i18n="bold">Bold</span></label>
+<label class="check"><input type="checkbox" id="italic"><span data-i18n="italic">Italic</span></label>
+<label class="check"><input type="checkbox" id="underline"><span data-i18n="underline">Underline</span></label>
 </div>
 <div class="inline">
-<input type="checkbox" id="highlight"><label for="highlight">換算部分に背景色を付ける</label>
-<input type="color" id="backgroundColor" aria-label="換算部分の背景色">
+<input type="checkbox" id="highlight"><label for="highlight"><span data-i18n="highlight">Highlight converted text</span></label>
+<input type="color" id="backgroundColor" aria-label="Converted text background color" data-i18n-label="conversionBackground">
 </div>
-<label>背景色の表示時間<select id="highlightDuration">
-<option value="always">常に表示</option>
-<option value="brief">換算直後の約1秒</option>
+<label><span data-i18n="highlightDuration">Highlight duration</span><select id="highlightDuration">
+<option value="always" data-i18n="highlightAlways">Always</option>
+<option value="brief" data-i18n="highlightBrief">About one second after conversion</option>
 </select></label>
-<label class="check"><input type="checkbox" id="tooltip">ホバー時に換算詳細を表示する</label>
+<label class="check"><input type="checkbox" id="tooltip"><span data-i18n="enableTooltip">Show conversion details on hover</span></label>
 <fieldset id="tooltipItems" class="tooltipItems">
-<legend>ホバー時の表示項目</legend>
+<legend><span data-i18n="tooltipItems">Hover details</span></legend>
 <div id="tooltipChoices" class="fields"></div>
 <div class="fields">
-<label>通貨の表記<select id="tooltipCurrencyStyle"><option value="code">通貨コード（USD・JPY）</option><option value="symbol">通貨記号（$・¥）</option></select></label>
-<label>ホバー時の通貨記号の位置<select id="tooltipSymbolPosition"><option value="before">数字の前（¥100）</option><option value="after">数字の後ろ（100¥）</option></select></label>
-<label>レートの小数点以下<select id="tooltipRateDigits"><option value="auto">自動（有効数字10桁まで）</option></select></label>
+<label><span data-i18n="currencyStyle">Currency display</span><select id="tooltipCurrencyStyle"><option value="code" data-i18n="currencyCode">Currency code (USD, JPY)</option><option value="symbol" data-i18n="currencySymbol">Currency symbol ($, ¥)</option></select></label>
+<label><span data-i18n="symbolPosition">Currency symbol position in tooltip</span><select id="tooltipSymbolPosition"><option value="before" data-i18n="symbolBefore">Before the amount (¥100)</option><option value="after" data-i18n="symbolAfter">After the amount (100¥)</option></select></label>
+<label><span data-i18n="rateDecimalPlaces">Rate decimal places</span><select id="tooltipRateDigits"><option value="auto" data-i18n="rateDigitsAuto">Automatic (up to 10 significant digits)</option></select></label>
 </div>
-<p class="hint">項目をすべて外すと、換算詳細は表示されません。</p>
-<p class="hint">拡張機能を更新した直後は、すでに開いているWebページを一度再読み込みしてください。</p>
+<p class="hint"><span data-i18n="tooltipItemsHint">Clear all items to hide the conversion details.</span></p>
+<p class="hint"><span data-i18n="reloadHint">Reload any open web pages after updating the extension.</span></p>
 </fieldset>
 <fieldset id="tooltipAppearance" class="tooltipItems">
-<legend>ホバー時の表示スタイル</legend>
+<legend><span data-i18n="tooltipAppearance">Tooltip appearance</span></legend>
 <div class="fields three">
-<label>背景色 <input type="color" id="tooltipBackgroundColor"></label>
-<label>文字色 <input type="color" id="tooltipColor"></label>
-<label>文字サイズ <output id="tooltipSizeValue" for="tooltipSize"></output><input type="range" id="tooltipSize" min="10" max="24" step="1"></label>
+<label><span data-i18n="backgroundColor">Background color</span> <input type="color" id="tooltipBackgroundColor"></label>
+<label><span data-i18n="textColor">Text color</span> <input type="color" id="tooltipColor"></label>
+<label><span data-i18n="fontSize">Font size</span> <output id="tooltipSizeValue" for="tooltipSize"></output><input type="range" id="tooltipSize" min="10" max="24" step="1"></label>
 </div>
 <div id="tooltipPreview">
 <div class="tooltipSampleTitle">1 USD → 160 JPY</div>
-<div class="tooltipSampleDetail">基準レート 1 USD = 160 JPY</div>
+<div class="tooltipSampleDetail"><span data-i18n="tooltipSample">Base rate: 1 USD = 160 JPY</span></div>
 </div>
 </fieldset>
 </section>
-<section><h2>為替レート</h2>
-<div class="fields"><label>レートの取得方法<select id="rateMode"><option value="auto">自動取得</option><option value="manual">手動（固定レート）</option></select></label><label>上乗せ手数料 (%)<input id="fee" type="number" min="0" max="100" step="0.01"></label></div>
-<div id="autoPanel"><p id="rateStatus" class="hint">取得状態を確認中…</p><button type="button" class="secondary" id="refresh">今すぐレートを更新</button></div>
-<div id="manualPanel"><label>固定レート<textarea id="manualRates" rows="4" spellcheck="false" placeholder="USD=160&#10;EUR=175"></textarea></label><p class="hint">1行につき「元通貨=換算先通貨での1単位価格」。例: USD=160（換算先がJPYの場合）。設定されていない通貨は変換しません。</p></div>
+<section><h2><span data-i18n="exchangeRates">Exchange rates</span></h2>
+<div class="fields"><label><span data-i18n="rateMode">Rate source</span><select id="rateMode"><option value="auto" data-i18n="autoRates">Automatic</option><option value="manual" data-i18n="manualRatesMode">Manual (fixed rates)</option></select></label><label><span data-i18n="extraFee">Additional fee (%)</span><input id="fee" type="number" min="0" max="100" step="0.01"></label></div>
+<div id="autoPanel"><p id="rateStatus" class="hint"><span data-i18n="checkingRates">Checking rate status…</span></p><button type="button" class="secondary" id="refresh"><span data-i18n="refreshNow">Refresh rates now</span></button></div>
+<div id="manualPanel"><label><span data-i18n="fixedRates">Fixed rates</span><textarea id="manualRates" rows="4" spellcheck="false" placeholder="USD=160&#10;EUR=175"></textarea></label><p class="hint"><span data-i18n="fixedRatesHint">Enter one rate per line as source currency=target amount per unit. For example, USD=160 with JPY as the target. Only currencies listed here are converted.</span></p></div>
 </section>
-<section><h2>除外設定</h2>
-<p class="hint">入力欄・選択欄・編集可能領域・非表示コードは常に変換対象外です。</p>
-<label class="check"><input id="excludeForm" type="checkbox">フォーム全体を除外 (form)</label>
-<label class="check"><input id="excludeButton" type="checkbox">ボタンを除外 (button / role=button)</label>
-<label class="check"><input id="excludeCode" type="checkbox">コード表示を除外 (pre / code / kbd / samp)</label>
-<label>追加の除外CSSセレクタ<textarea id="excludeSelectors" rows="4" spellcheck="false" placeholder=".product-sku&#10;#part-number"></textarea></label><p class="hint">1行に1つのCSSセレクタを入力。</p>
-<label>変換しないサイト<textarea id="sites" rows="4" spellcheck="false" placeholder="example.com&#10;shop.example.org"></textarea></label><p class="hint">1行に1つ、ドメイン名のみ。サブドメインも除外されます。</p>
+<section><h2><span data-i18n="exclusions">Exclusions</span></h2>
+<p class="hint"><span data-i18n="exclusionHint">Input fields, selection controls, editable areas, and hidden code are always excluded.</span></p>
+<label class="check"><input id="excludeForm" type="checkbox"><span data-i18n="excludeForms">Exclude entire forms (form)</span></label>
+<label class="check"><input id="excludeButton" type="checkbox"><span data-i18n="excludeButtons">Exclude buttons (button / role=button)</span></label>
+<label class="check"><input id="excludeCode" type="checkbox"><span data-i18n="excludeCode">Exclude code blocks (pre / code / kbd / samp)</span></label>
+<label><span data-i18n="extraSelectors">Additional CSS selectors to exclude</span><textarea id="excludeSelectors" rows="4" spellcheck="false" placeholder=".product-sku&#10;#part-number"></textarea></label><p class="hint"><span data-i18n="selectorsHint">Enter one CSS selector per line.</span></p>
+<label><span data-i18n="excludedSites">Excluded sites</span><textarea id="sites" rows="4" spellcheck="false" placeholder="example.com&#10;shop.example.org"></textarea></label><p class="hint"><span data-i18n="sitesHint">Enter one domain name per line. Subdomains are also excluded.</span></p>
 <div id="siteOverrides"></div>
 </section>
-<div class="savebar"><span id="status" role="status"></span><button class="secondary" type="button" id="reset">初期値に戻す</button><button type="submit" class="primary">設定を保存</button></div>
+<div class="savebar"><span id="status" role="status"></span><button class="secondary" type="button" id="reset"><span data-i18n="resetSettings">Restore defaults</span></button><button type="submit" class="primary"><span data-i18n="saveSettings">Save settings</span></button></div>
 </form>
-<aside><section class="preview"><h2>表示プレビュー</h2><p id="previewRate" class="hint"></p><div id="preview"></div><p class="hint">保存後、開いているWebページにも設定が反映されます。</p></section>
-<section><h2>検出テスト</h2><label>テスト文字列<textarea id="testText" rows="4" spellcheck="false">$1.0 / USD 12.50
+<aside><section class="preview"><h2><span data-i18n="preview">Preview</span></h2><p id="previewRate" class="hint"></p><div id="preview"></div><p class="hint"><span data-i18n="previewHint">Saved settings also apply to open web pages.</span></p></section>
+<section><h2><span data-i18n="detectionTest">Detection test</span></h2><label><span data-i18n="testInput">Test text</span><textarea id="testText" rows="4" spellcheck="false">$1.0 / USD 12.50
 muRata GRM1555C1H472JE01D
 $0.025 / 1555C</textarea></label><div id="testResult"></div></section>
-<section class="about"><h2>この拡張機能について</h2><p>Auto Price Converter の通貨データ・設計を継承した非公式版。Webページのテキストは端末内で処理し、為替レートの取得時のみ外部APIへ接続します。</p><a href="https://github.com/Xerrion/auto-price-converter" target="_blank" rel="noreferrer">元プロジェクト (Xerrion)</a><br><a href="LICENSE" target="_blank">GPL-3.0-or-later ライセンス</a></section></aside>
-</div></main><script src="currencies.js"></script><script src="core.js"></script><script src="options.js"></script></body></html>
+<section class="about"><h2><span data-i18n="about">About this extension</span></h2><p><span data-i18n="aboutBody">This unofficial edition builds on the currency data and design of Auto Price Converter. It processes web page text on your device and contacts external APIs only to retrieve exchange rates.</span></p><a href="https://github.com/Xerrion/auto-price-converter" target="_blank" rel="noreferrer"><span data-i18n="upstream">Original project (Xerrion)</span></a><br><a href="LICENSE" target="_blank"><span data-i18n="license">GPL-3.0-or-later license</span></a></section></aside>
+</div></main><script src="i18n.js"></script><script src="currencies.js"></script><script src="core.js"></script><script src="options.js"></script></body></html>

@@ -5,11 +5,9 @@
   "use strict";
   const {currencies, symbols} = globalThis.APC_DATA;
   const codes = Object.keys(currencies).sort();
-  const tooltipFields = Object.freeze({
-    conversion:"換算結果", baseRate:"基準レート", fee:"手数料", effectiveRate:"適用レート",
-    source:"取得元", rateDate:"レート日付", checkedAt:"取得日時", stale:"キャッシュ利用の注意", disclaimer:"参考換算額の注意"
-  });
-  const tooltipKeys = Object.keys(tooltipFields);
+  const tooltipKeys = Object.freeze([
+    "conversion","baseRate","fee","effectiveRate","source","rateDate","checkedAt","stale","disclaimer"
+  ]);
   const defaults = {
     enabled:true, target:"JPY", detectSymbols:true, detectCodes:false, codeSpace:true,
     textSymbols:false, dollar:"USD", yen:"JPY", kr:"SEK", inputLocale:"en-US",
@@ -159,5 +157,5 @@
     style.setProperty("--apc-tooltip-detail-color",
       s.tooltipColor===defaults.tooltipColor?"#bac8d6":s.tooltipColor);
   }
-  globalThis.APC={defaults,settings,tooltipFields,codes,currencies,detector,convert,manual,siteEnabled,validRate,formatNumber,styleConversion,flashConversion,styleTooltip};
+  globalThis.APC={defaults,settings,tooltipKeys,codes,currencies,detector,convert,manual,siteEnabled,validRate,formatNumber,styleConversion,flashConversion,styleTooltip};
 })();
